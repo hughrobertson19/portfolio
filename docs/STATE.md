@@ -2,6 +2,12 @@
 
 What is true now. Newest entry first. Every claim traces to code, a check run tonight, GitHub, or the Career-Business STATE; otherwise it says [VERIFY].
 
+## 2026-11-28 (Planner, 10:17pm Chicago, docs and issues only)
+
+- Required docs: all present; CLAUDE.md 44 lines with the Ship rule. R1 to R3 records 0001 to 0003 unchanged.
+- ROADMAP: milestone item 5 and backlog 3 marked built (PR #30, waits for Hugh). Approved tonight: #16 (lockfile and `npm ci` for the site check, SECURITY, the one guarded item, R1). #1, #15 and #20 are built (PRs #4, #26, #30) and keep their labels; the fleet must not rebuild them. No unguarded item in the milestone is left to build; backlog 12 (Playwright) still needs a machine that can install browsers.
+- Needs Hugh: none new. Credits: about US$195 of US$200 unused on 24 Nov (Career-Business STATE); R3 does not apply.
+
 ## 2026-11-28 (fleet portfolio, night run, Sat 1:37am to about 2:20am Chicago)
 
 - **Maintained.** Site check 9 of 9 on main at the start (3d57cbd). The three public GitHub links return 200 (checked from the Composio workbench). Guard hook tests 53 of 53. `npm audit` 0. `npm outdated`: only Playwright 1.63 to 1.65.1, still not applied (PLAYBOOK, Access notes). Secret search over all 46 commits on every branch: nothing found. No `docs-update` issues to fold.
