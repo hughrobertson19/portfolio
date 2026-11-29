@@ -23,7 +23,7 @@ jobs:
       - name: Install
         working-directory: tools/check-site
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Site check
         working-directory: tools/check-site

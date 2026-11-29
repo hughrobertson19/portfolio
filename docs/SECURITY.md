@@ -16,7 +16,7 @@ How this repo stops an unattended run from shipping a guarded change, and what t
 6. [x] **Actions pinned to a commit** (both workflows) with read only `contents` permission and no saved git credentials, so a moved tag or a step cannot write to the repo.
 7. [x] **Secret search every night** (PLAYBOOK, Every night, step 4). A find stops the run: no push, an issue titled "SECURITY: secret found" with the file path only.
 8. [ ] **Dependabot alerts** are on (Career-Business STATE, 24 Nov 2026) [VERIFY in repo settings]. Version updates for `tools/check-site` could follow; patch and minor only merge, majors become issues.
-9. [ ] **Commit a lockfile for `tools/check-site`** so CI installs the exact tree that was checked. Today the three direct packages are pinned exactly but their dependencies are not.
+9. [x] **Lockfile for `tools/check-site`** (`tools/check-site/package-lock.json`, issue #16). CI installs with `npm ci`, so it gets the exact tree that was checked, down to every sub dependency, and fails if the lockfile and `package.json` disagree.
 10. [ ] **This repo holds only public material** (milestone item 5). Private operations notes belong in a private repo [VERIFY with Hugh, decision due Mon 30 Nov].
 
 ## Limits
