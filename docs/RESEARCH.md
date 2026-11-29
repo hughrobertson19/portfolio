@@ -2,6 +2,20 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-11-29: Which WCAG 2.2 criteria does the axe based site check miss?
+
+Question from VISION.md "Fast and accessible" (no axe violations is the bar today) and PLAYBOOK Every night step 3: does "no axe violations" mean the page meets WCAG 2.2 AA? Three sources, about 15 minutes, plus two tests on the page tonight.
+
+- **WCAG 2.2 adds six A and AA criteria and drops one.** AA: 2.4.11 Focus Not Obscured (Minimum), 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.3.8 Accessible Authentication (Minimum). A: 3.2.6 Consistent Help, 3.3.7 Redundant Entry. 4.1.1 Parsing "is obsolete and removed". 2.4.11: "When a user interface component receives keyboard focus, the component is not entirely hidden due to author-created content." [Certain: W3C] https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+- **axe-core tests only one of them.** Deque: "the `target-size` rule is likely the only rule for WCAG 2.2 that will be added to axe-core", because so few new criteria "can be automated without false positives"; the rule is "off by default". [Certain: Deque, axe-core 4.5 release post, Oct 2022] https://www.deque.com/blog/axe-core-4-5-first-wcag-2-2-support-and-more/
+- **The site check does run `target-size`.** In axe-core 4.14.1 the rule has `enabled: false`, but `runOnly` with the `wcag22aa` tag (as `tools/check-site/check.mjs` passes) runs it: 12 targets pass at 390 and 1280 px, 0 violations. [Certain: run tonight]
+- **Focus Not Obscured is a manual check.** GOV.UK's accessibility team treats the new criteria as "clues" to inspect by hand, for example anything "'sticky' (for example, unmoving) when scrolling" that "covers up focussed content". [Likely: GOV.UK accessibility blog, Mar 2024] https://accessibility.blog.gov.uk/2024/03/13/wcag-2-2-detective-skills/
+- **The page passes a scripted keyboard pass today.** Tabbing through all 17 focusable items at 390 x 844 and 1280 x 844: each one is in the viewport, not covered at its centre (`elementFromPoint`), and shows an outline. The page has no `position: fixed` or `sticky`, no form, no drag and no sign in, so 2.5.7, 3.3.7 and 3.3.8 do not apply, and 3.2.6 is about help repeated across pages (one page here). [Certain: run tonight, against main 24b882b]
+
+**What it means here.** "No axe violations" covers 2.5.8 but not 2.4.11; the page meets both today because nothing is sticky [Certain]. The risk is a later change, such as a sticky header in a copy refresh, that axe would pass. A keyboard focus check in `tools/check-site` would catch it; that is a new check, so it is an idea for the Planner, not a fleet build.
+
+**PLAYBOOK change:** Every night step 3 gains one line: axe covers Target Size but not Focus Not Obscured, so any change that adds a sticky or fixed element, a form, drag, or a sign in gets a keyboard pass at 390 and 1280 by hand. Clear because two primary sources (W3C, Deque) agree and tonight's test confirms what the check runs.
+
 ## 2026-11-28: What do hiring managers for applied AI roles want to see about how the work was tested?
 
 Question from VISION.md open questions (what hiring managers look for first), narrowed to applied AI and LLM engineer roles, which the 24 Nov entry did not cover. Four sources, about 15 minutes; two authors say they hire, two are a blog and a vendor.
