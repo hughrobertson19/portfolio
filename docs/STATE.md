@@ -2,6 +2,17 @@
 
 What is true now. Newest entry first. Every claim traces to code, a check run tonight, GitHub, or the Career-Business STATE; otherwise it says [VERIFY].
 
+## 2026-11-29, 10:17pm CT: nightly planner (docs only)
+
+- **Read tonight:** VISION, ROADMAP, STATE (top entries), PLAYBOOK, SECURITY, decisions 0001 to 0003 and 0012, CLAUDE.md, all open issues, and the open and recent pull requests. Required docs: all present (VISION, ROADMAP, STATE, PLAYBOOK, RESEARCH, SECURITY, decisions/, CLAUDE.md). No "Docs: complete the required docs" issue is needed.
+- **Milestone:** "Current roles and recent projects live" was confirmed by Hugh on 24 Nov (issue #9), so nothing is marked draft and no confirmation question was opened. Done when lines 1, 2, 3 and 5 still wait on Hugh (PRs #4, #26, #30); line 4 is met.
+- **Queue hygiene:** `approved-tonight` removed from #16 because its pull request #33 merged on 29 Nov. #1, #15 and #20 no longer carry the label (cleared earlier on 29 Nov); #16 was the only stale one left. Issue #16 stays open for Hugh to close.
+- **Approved tonight (2, one guarded):** #37 Playwright 1.63.0 to 1.65.1 (MAINTAIN, normal merge rules) and #39 Dependabot version updates for `tools/check-site` (SECURITY, the one guarded item, R1, adds `.github/dependabot.yml`). Hard labels: 0. #38 (weekly link check, AUTOMATE) is planned but not approved: it is a second guarded item and a new automation (R1, R2).
+- **Decisions:** 0003 reworded from credits to the weekly usage limit (R3). New 0013 (plan gate run by Claude, not Hugh, from issue #36) and 0014 (reuse open source before building, from issue #35). 0001 and 0002 already carry R1 and R2 and are unchanged. PLAYBOOK "Every night" and CLAUDE.md now name the plan gate, reuse first and the Hand test.
+- **Usage:** no weekly-limit reading is on record ("Usage check Mon 30 Nov"), so R3 does not apply tonight.
+- **Found:** the repo API reports `dependabot_security_updates` as `disabled` on 29 Nov (SECURITY item 8). Whether Dependabot alerts are on is still [VERIFY in repo settings]. SECURITY item 9 (lockfile) is already ticked by PR #33.
+- **Waiting on Hugh:** PR #4 review (due Mon 30 Nov), PR #26, PR #30 (then decision 0009 needs 10 of 10), branch protection on `main` (SECURITY item 1), where private ops notes live (SECURITY item 10, [VERIFY]), the stray branches in ROADMAP backlog 14. Needs Hugh questions opened tonight: none.
+
 ## 2026-11-29 (fleet portfolio, night run, Sun 1:37am to about 2:00am Chicago)
 
 - **Maintained.** Site check 9 of 9 on main at the start (24b882b), also with `--online` (the three web links open, fetched from this shell; the fourth link is `mailto:`). Guard hook tests 53 of 53. `npm audit` 0. `npm outdated`: only Playwright 1.63 to 1.65.1, still not applied (PLAYBOOK, Access notes). Secret search over all 52 commits on every branch: nothing found. No `docs-update` issues to fold.

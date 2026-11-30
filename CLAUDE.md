@@ -16,7 +16,7 @@ aihugh.org: Hugh Robertson's one page portfolio, the page employers open to chec
 
 ```
 cd tools/check-site
-npm install
+npm ci
 npx playwright install chromium   # once per machine
 npm run check        # must end "All 9 checks passed."
 ```
@@ -31,11 +31,13 @@ Paste the raw output into every pull request. `SITE_DIR=<folder>` checks another
 
 - R1, guarded builds: [0001](docs/decisions/0001-guarded-builds.md). At most one guarded item a night, to an unmerged NEEDS HUGH pull request.
 - R2, go live and visual review: [0002](docs/decisions/0002-go-live-and-visual-review.md). Nothing a visitor sees goes live without Hugh; show the preview link and screenshots at 390 and 1280.
-- R3, credits low: [0003](docs/decisions/0003-credits-low.md).
+- R3, usage low: [0003](docs/decisions/0003-credits-low.md). Plan gate, run by Claude: [0013](docs/decisions/0013-plan-gate-run-by-claude.md). Reuse open source first: [0014](docs/decisions/0014-reuse-open-source-first.md).
 - Copy: [0004](docs/decisions/0004-copy-needs-hugh.md). Claims: [0005](docs/decisions/0005-claims-trace-to-sources.md), [0006](docs/decisions/0006-shayke-wording.md), [0008](docs/decisions/0008-former-employers.md).
 - Public material only: [0007](docs/decisions/0007-public-material-only.md). Site shape: [0009](docs/decisions/0009-one-static-page.md). Deploy window: [0010](docs/decisions/0010-deploy-window.md). Style: [0011](docs/decisions/0011-public-text-style.md).
 
 A fix that changes nothing a visitor sees merges only when the site check passes 9 of 9, a separate reviewer says PASS and no guard applies.
+
+Every go-live pull request carries a "Hand test (2 minutes, phone)" list of up to 5 numbered steps.
 
 ## Never
 
