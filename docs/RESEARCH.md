@@ -2,6 +2,16 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-11-30: What switches off a weekly scheduled workflow or Dependabot in a quiet public repo?
+
+Question from issue #38 (weekly link check: "switched off after 60 days without repo activity [Likely, not verified]") and PR #42 (Dependabot version updates). Four GitHub docs pages, read by a Sonnet research subagent tonight, about 10 minutes.
+
+- **Scheduled workflows stop after 60 quiet days in a public repo.** "In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days." The docs do not define "activity" or say how the owner is told. Re-enable from the Actions tab ("Enable workflow") or `gh workflow enable`. [Certain] https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+- **Whether a merged Dependabot pull request counts as activity is not documented.** A merge is a commit to `main`, so it very likely does. [Guessing]
+- **Scheduled runs use the default branch only, and their notices go to "the user who last modified the cron syntax in the workflow file".** [Certain] https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- **Dependabot pauses itself in an inactive repo.** Inactive means a Dependabot pull request has been open over 90 days with no user action in that time (merging or closing one of its pull requests, editing `dependabot.yml`, an `@dependabot` command). While paused it opens no version or security pull requests; any of those actions resumes it. It never pauses if it never opened a pull request. [Certain] https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-updates-stopped
+- **What this means here.** The fleet has merged to `main` every night from 24 to 30 Nov (git log), so neither limit bites while it runs. If the fleet stops, the 60 day rule would switch off #38's schedule silently, and Dependabot would pause after 90 days of unhandled pull requests. #38's acceptance criteria include a `workflow_dispatch` trigger, so Hugh can run it and switch it back on by hand. [Likely]
+
 ## 2026-11-29: Which WCAG 2.2 criteria does the axe based site check miss?
 
 Question from VISION.md "Fast and accessible" (no axe violations is the bar today) and PLAYBOOK Every night step 3: does "no axe violations" mean the page meets WCAG 2.2 AA? Three sources, about 10 minutes, plus two tests on the page tonight.
