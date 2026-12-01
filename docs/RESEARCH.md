@@ -2,6 +2,16 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-01: Does Person structured data help an employer who searches Hugh's name find aihugh.org?
+
+Question from VISION ("Current", "Links work") and the job search priority: when an employer searches Hugh's name, does markup help the page show up with the right name and links? Three sources, read by a Sonnet research subagent tonight, under 10 minutes. The page has no JSON-LD today (`index.html`, 1 Dec).
+
+- **Google documents ProfilePage markup and lists a blog "About Me" page as a valid use.** It requires `mainEntity` (a Person) and `name`, and recommends `sameAs`, `description`, `image` and `alternateName`. [Certain] https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- **That page names no rich result for a personal site.** It ties the markup to content from online communities (Discussions and Forums). It does not mention `jobTitle`, though schema.org Person defines it. [Likely] https://schema.org/Person
+- **Markup must describe content visible on the page, must not mislead, and carries no promise of any display;** breaches can bring a manual action. [Certain] https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- **The smallest safe markup is a Person with `name`, `url` and `sameAs` pointing only at profile links already on the page.** No source shows it changes ranking for a name search. [Likely] for the first part, [Guessing] for any search benefit.
+- **For this repo.** Any JSON-LD goes in `index.html`, a guarded path, and its values are employer facing wording, so it would be a NEEDS HUGH pull request with every value matching visible text. Low value, low risk: an idea for the Planner, not a fleet build. No PLAYBOOK change: the finding shows no clear benefit and the guarded change rule already covers it.
+
 ## 2026-11-30: What switches off a weekly scheduled workflow or Dependabot in a quiet public repo?
 
 Question from issue #38 (weekly link check: "switched off after 60 days without repo activity [Likely, not verified]") and PR #42 (Dependabot version updates). Four GitHub docs pages, read by a Sonnet research subagent tonight, about 10 minutes.
