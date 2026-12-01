@@ -14,6 +14,8 @@ Done when:
 4. The site check runs on every pull request.
 5. This repository holds only public material.
 
+Status on 30 Nov 2026 (Planner; the 29 Nov notes below still hold unless corrected here): PRs #4, #26, #30 and #42 are all open and wait for Hugh; nothing in this milestone is left for a fleet to build.
+
 Status on 29 Nov 2026 (Planner):
 
 - Item 1: waits for Hugh (PR #4, review session Tasks row 560, due Mon 30 Nov).
@@ -42,8 +44,15 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 9. **Exhibit per project.** PRODUCT. Private repos mean a stranger cannot open the code (RESEARCH.md, 24 and 26 Nov). Next milestone, needs Hugh's yes. Status: idea.
 10. **Staff contest board exhibit with made up data.** PRODUCT. A game mechanic shown on the page, so Hugh designs it. Status: idea (proposal #22), with item 9.
 11. **One page or a page per project.** PRODUCT. Research is thin and mixed (RESEARCH.md, 25 Nov); Hugh decides. Status: idea.
-12. **Playwright 1.63.0 to 1.65.1 in `tools/check-site`.** MAINTAIN. Minor update, only `package.json` and the lockfile; GitHub's runner is the proof because the fleet shell cannot download a newer browser. Status: approved 29 Nov, normal merge rules (issue #37).
-13. **Dependabot version updates for `tools/check-site` (npm, weekly, no majors).** SECURITY (SECURITY.md item 8). The repo API shows `dependabot_security_updates` disabled on 29 Nov; alerts [VERIFY in settings]. Adds `.github/dependabot.yml`, so R1. Status: approved 29 Nov as the one guarded item, never merged by the fleet (issue #39).
+12. **Playwright 1.63.0 to 1.65.1 in `tools/check-site`.** MAINTAIN. Minor update, only `package.json` and the lockfile; GitHub's runner is the proof because the fleet shell cannot download a newer browser. Status: built and merged 30 Nov (PR #41, normal merge rules; issue #37).
+13. **Dependabot version updates for `tools/check-site` (npm, weekly, no majors).** SECURITY (SECURITY.md item 8). The repo API shows `dependabot_security_updates` disabled on 29 Nov; alerts [VERIFY in settings]. Adds `.github/dependabot.yml`, so R1. Status: built 30 Nov, PR #42 "NEEDS HUGH: Dependabot version updates for the site check", waiting for Hugh; never merged by the fleet (issue #39, approved-tonight removed 30 Nov).
 14. **Delete branches `fleet/2026-11-25-guard-dryrun` and, once PR #26 is decided, `fleet/2026-11-27-pr15-screens`.** MAINTAIN. The fleet only deletes branches it merged, so these are Hugh's. Status: idea.
 
 Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
+
+## Planner notes (30 Nov 2026)
+
+- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Every Done-when line now waits on Hugh: item 1 and 2 (PR #4), item 3 (PR #26), item 5 (PR #30). Item 4 is met.
+- Queue hygiene: removed approved-tonight from #39 (PR #42 builds it). **Approved tonight: none.** The remaining planned items are either built and waiting on Hugh, or outside the milestone and not MAINTAIN or SECURITY (#38 weekly link check is AUTOMATE, a new automation that needs Hugh's yes under R2). Next in line when Hugh decides the open PRs: #38.
+- Hard labels: none. Needs Hugh in this repo: none open as issues; the four PRs above are the asks.
+- Usage: no weekly-limit reading on record, so the low-usage rule does not apply.

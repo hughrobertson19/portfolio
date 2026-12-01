@@ -2,6 +2,12 @@
 
 What is true now. Newest entry first. Every claim traces to code, a check run tonight, GitHub, or the Career-Business STATE; otherwise it says [VERIFY].
 
+## 2026-11-30, 10:17pm CT: nightly planner (docs and issues only)
+
+- **Route.** Composio GitHub connector (no add_repo tool in this session).
+- **Queue.** Removed approved-tonight from #39 (PR #42 builds it). Nothing approved tonight: every milestone item is built and waits on Hugh (PRs #4, #26, #30, #42). #37 (Playwright) is merged (PR #41).
+- **Waiting on Hugh.** PR #4 (full copy refresh), #26 (fleet status line), #30 (keep repo files off the site), #42 (Dependabot file); branch protection on `main` (SECURITY.md item 1).
+
 ## 2026-11-30 (fleet portfolio, night run, Mon 1:37am to about 2:00am Chicago)
 
 - **Route.** No repo attach tool in this run. The shell cloned the public repo read only; every write (branches, commits, comments, pull requests, merges) went through the Composio GitHub connector, and each committed file's blob SHA matched `git hash-object` of the local copy. Models: builds by Claude Opus 5.5 (this session); plan gates, code review and research by Sonnet subagents. No `hard` issue, no Fable. Usage: no "Usage check" line on record, so R3 does not apply.
