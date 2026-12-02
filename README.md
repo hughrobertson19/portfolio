@@ -16,7 +16,7 @@ One command, run before any merge:
 
 ```
 cd tools/check-site
-npm install
+npm ci
 npx playwright install chromium   # once
 npm run check                     # or npm run check:online to also fetch external links
 ```
@@ -30,6 +30,8 @@ It checks the page in this repo, never the live site, and prints one PASS or FAI
 5. Links: every in-page anchor and `aria-controls` target exists; external links are listed, and fetched with `--online`.
 
 It exits 0 only when every check passes. Set `SITE_DIR` to check another copy of the page.
+
+`npm test` (same folder) runs the check once and fails if the check count quoted in `CLAUDE.md` or decision 0009 differs from the number it really ran, so a pull request never claims "All 9 checks passed" when the tool now runs 10 (issue #46). CI does not run it yet: that needs a line in `.github/workflows/check-site.yml`, a guarded file.
 
 Baseline on 24 Nov 2026: all 9 checks pass, and Lighthouse scores 100 in every category on mobile and desktop.
 
