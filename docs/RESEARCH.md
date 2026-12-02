@@ -2,6 +2,17 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-01 (late run): What headers does Cloudflare Pages send aihugh.org, and should the site add a `_headers` file?
+
+Question from VISION ("fast", "safe") and SECURITY: page speed and browser hardening on the live site. Two Cloudflare docs pages, read by a Sonnet research subagent tonight, plus a live request to aihugh.org from the Composio workbench at 11:50pm CT.
+
+- **Live headers on the home page tonight:** `Cache-Control: public, max-age=0, must-revalidate`, `Content-Encoding: gzip`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`. No Content-Security-Policy, X-Frame-Options, Permissions-Policy or Strict-Transport-Security. [Certain] (request tonight)
+- **Those are Pages defaults.** Static assets get `max-age=0, must-revalidate` plus an ETag, so a repeat visit is a cheap 304, and Pages serves Brotli or gzip where it can. Cloudflare advises against custom caching on Pages. [Certain] https://developers.cloudflare.com/pages/configuration/serving-pages/
+- **A `_headers` file in the output folder (here the repo root) adds headers to static responses.** Up to 100 rules, 2,000 characters a line; matching rules merge; redirects from `_redirects` win, so a redirect response does not carry them. [Certain] https://developers.cloudflare.com/pages/configuration/headers/
+- **A CSP for this page needs `'unsafe-inline'` or a hash per inline block,** because the CSS and JS are inline; hashes break on every edit. A policy of `default-src 'self'` with inline script and style allowed still blocks third party origins and framing (`frame-ancestors 'none'`). [Likely] (subagent's knowledge of MDN and OWASP, not fetched tonight)
+- **HSTS for a custom domain is usually a Cloudflare zone setting, not `_headers`.** [Guessing] (not read in a source tonight)
+- **For this repo.** Caching and compression need nothing. A `_headers` file is a new top level file that changes how every visitor's browser treats the page, so it is a guarded change for Hugh: an idea for the Planner (smallest form: `X-Frame-Options: DENY`, a `Permissions-Policy` that turns off camera, microphone and location, and the CSP above), checked with the site check's console error test before it ships. No PLAYBOOK change tonight: the finding is clear on facts but the change itself is Hugh's call.
+
 ## 2026-12-01: Does Person structured data help an employer who searches Hugh's name find aihugh.org?
 
 Question from VISION ("Current", "Links work") and the job search priority: when an employer searches Hugh's name, does markup help the page show up with the right name and links? Three sources, read by a Sonnet research subagent tonight, under 10 minutes. The page has no JSON-LD today (`index.html`, 1 Dec).
