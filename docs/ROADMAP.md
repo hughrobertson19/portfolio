@@ -46,13 +46,15 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 11. **One page or a page per project.** PRODUCT. Research is thin and mixed (RESEARCH.md, 25 Nov); Hugh decides. Status: idea.
 12. **Playwright 1.63.0 to 1.65.1 in `tools/check-site`.** MAINTAIN. Minor update, only `package.json` and the lockfile; GitHub's runner is the proof because the fleet shell cannot download a newer browser. Status: built and merged 30 Nov (PR #41, normal merge rules; issue #37).
 13. **Dependabot version updates for `tools/check-site` (npm, weekly, no majors).** SECURITY (SECURITY.md item 8). The repo API shows `dependabot_security_updates` disabled on 29 Nov; alerts [VERIFY in settings]. Adds `.github/dependabot.yml`, so R1. Status: built 30 Nov, PR #42 "NEEDS HUGH: Dependabot version updates for the site check", waiting for Hugh; never merged by the fleet (issue #39, approved-tonight removed 30 Nov).
+15. **Test: the site check count quoted in docs always matches `tools/check-site`.** MAINTAIN. Stops "All 9 checks passed" drifting once PR #30 makes it 10. Tests and docs only. Status: approved tonight, 1 Dec (issue #46); normal merge rules.
 14. **Delete branches `fleet/2026-11-25-guard-dryrun` and, once PR #26 is decided, `fleet/2026-11-27-pr15-screens`.** MAINTAIN. The fleet only deletes branches it merged, so these are Hugh's. Status: idea.
 
 Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
 
-## Planner notes (30 Nov 2026)
+## Planner notes (1 Dec 2026)
 
-- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Every Done-when line now waits on Hugh: item 1 and 2 (PR #4), item 3 (PR #26), item 5 (PR #30). Item 4 is met.
-- Queue hygiene: removed approved-tonight from #39 (PR #42 builds it). **Approved tonight: none.** The remaining planned items are either built and waiting on Hugh, or outside the milestone and not MAINTAIN or SECURITY (#38 weekly link check is AUTOMATE, a new automation that needs Hugh's yes under R2). Next in line when Hugh decides the open PRs: #38.
-- Hard labels: none. Needs Hugh in this repo: none open as issues; the four PRs above are the asks.
-- Usage: no weekly-limit reading on record, so the low-usage rule does not apply.
+- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Items 1, 2, 3 and 5 wait on Hugh: PR #4, PR #26, PR #30; PR #42 (Dependabot) also waits. Item 4 is met. Nothing in the milestone is left for a fleet to build.
+- Approved tonight: #46 (MAINTAIN, docs drift test, normal merge rules; no guarded path). Everything else planned is built and waiting (#15, #20, #39) or is a guarded new automation that needs Hugh's yes (#38).
+- Queue hygiene: no issue with approved-tonight has an open or merged pull request. Hard labels: none. Four NEEDS HUGH pull requests are waiting (#4, #26, #30, #42), so no new visible item is approved.
+- Needs Hugh in this repo: none as issues; the four pull requests are the asks.
+- Usage: the 1 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
