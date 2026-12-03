@@ -2,6 +2,17 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-02: How should the page present a demo built on made up data?
+
+Question from VISION ("True", "Links work") and issue #49: Close-Out, a scene debrief demo with made up data, may get a portfolio entry once Hugh makes it public. Four practitioner pages, read by a Sonnet research subagent tonight; a fifth (NN/g) was rate limited. Evidence is thin: blogs of mixed rigour, no primary hiring data.
+
+- **A live link is preferred; a GIF, screenshot or recorded walkthrough is the accepted fallback.** A live demo lets a reviewer "validate your claim in 30 seconds". [Likely] https://myengineeringpath.dev/genai-engineer/portfolio-guide/ and https://dev.to/pickuma/how-to-build-a-portfolio-project-that-survives-a-2026-recruiter-screen-49kp
+- **A dead demo link stops the review.** If "your demo is a 404" the rest is never read; test the deployed link from a private window. Neither source says a broken link is worse than none. [Likely] (dev.to source above)
+- **Naming limits and scope plainly reads as maturity.** A scoped working version beats "the full vision"; neither source prescribes a "built" versus "next" format. [Likely] https://fde.academy/blog/how-to-build-a-forward-deployed-engineer-portfolio
+- **For forward deployed roles, work on clean sample data alone is a weak signal;** evidence of real use counts more. This backs a plain "concept demo, made up data" label and no outcome claims, which the copy rules already require. [Likely] (fde.academy source above)
+- **No source found on how to word a sample data label.** Any wording is house judgement, so it goes to Hugh as copy. [Guessing] https://www.kdnuggets.com/how-to-use-synthetic-data-to-build-a-portfolio-project (says nothing on disclosure)
+- **For this repo.** When #49 is unblocked: the entry links the live demo, labels it a concept demo with made up data, keeps "built" and "would build next" in separate lines, and the online link check (`npm run check:online`) runs before the pull request goes to Hugh. No PLAYBOOK change: the evidence is too thin and the copy rules already cover it.
+
 ## 2026-12-01 (late run): What headers does Cloudflare Pages send aihugh.org, and should the site add a `_headers` file?
 
 Question from VISION ("fast", "safe") and SECURITY: page speed and browser hardening on the live site. Two Cloudflare docs pages, read by a Sonnet research subagent tonight, plus a live request to aihugh.org from the Composio workbench at 11:50pm CT.
