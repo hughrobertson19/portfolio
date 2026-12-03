@@ -58,3 +58,12 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 - Queue hygiene: no issue with approved-tonight has an open or merged pull request. Hard labels: none. Four NEEDS HUGH pull requests are waiting (#4, #26, #30, #42), so no new visible item is approved.
 - Needs Hugh in this repo: none as issues; the four pull requests are the asks.
 - Usage: the 1 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
+
+## Planner notes (2 Dec 2026)
+
+- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Nothing in it is left for a fleet to build: PRs #4, #26, #30 and #42 wait for Hugh.
+- Approved tonight: none. No planned issue qualifies: #15, #20 and #39 are built, #16 is built and merged, #38 is a second guarded new automation that needs Hugh's yes. Four NEEDS HUGH pull requests are waiting, so under the pile-up rule no new visible item is approved either.
+- Issue #49 (a build request) is on hold by its own comment; it carries no approved-tonight label and the planner adds none.
+- Queue hygiene: no approved-tonight issue has a build pull request. Hard labels: none. Needs Hugh as issues: none.
+- Usage: the 2 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
+- Access: plain `git clone` worked (public repo); the docs commit went through the Composio GitHub tools.
