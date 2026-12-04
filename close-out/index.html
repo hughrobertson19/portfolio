@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close-Out</title>
+<meta name="description" content="One fictional Cleveland family violence call fills three forms. Every field points to the transcript line it came from, and code checks every quote.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Fictional demo · Cleveland, Ohio</p>
+    <h1>Close-Out</h1>
+    <ul class="three">
+      <li><b>What it does.</b> One call's transcript fills three forms: the incident report, the DA-LE screen and the evidence log. Every field points to the line it came from.</li>
+      <li><b>How it's verified.</b> Code checks every quote word for word against the transcript. A quote it can't find is marked missing. The eight law and policy checks are computed from verified facts only.</li>
+      <li id="eval-line"><b>Eval.</b> <span>Loading…</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="video-wrap" class="video" hidden>
+    <video id="walkthrough" controls playsinline muted preload="metadata">
+      <source src="video/walkthrough.mp4" type="video/mp4">
+    </video>
+    <p class="muted">60–90 second walkthrough, no sound. The app itself is below.</p>
+  </section>
+
+  <p class="stat">22.9% of victims had possible oxygen-restriction exposure (strangulation, suffocation or chest compression); police documented observable signs in 2.4% (Columbus reports, <a href="https://www.odvn.org/wp-content/uploads/2026/03/DocumentingDanger_FullReport_web.pdf" target="_blank" rel="noopener">ODVN 2026</a>).</p>
+
+  <nav class="variants" aria-label="Scenario variant">
+    <p class="label">Variant</p>
+    <div id="variant-tabs" class="chips" role="tablist"></div>
+    <p id="variant-about" class="muted"></p>
+  </nav>
+
+  <section aria-labelledby="h-checks">
+    <h2 id="h-checks">Law and policy check</h2>
+    <p class="muted">Eight checks. Each cites a clause you can open. A check is <span class="st proven">proven</span> only if every part has a quote found at its line; <span class="st inferred">inferred</span> if a part depends on interpretation; <span class="st missing">missing</span> otherwise.</p>
+    <ol id="checks" class="checks"></ol>
+  </section>
+
+  <section aria-labelledby="h-before">
+    <h2 id="h-before">Before you leave</h2>
+    <p class="muted">What is missing or unclear, turned into things to do now.</p>
+    <ul id="before" class="before"></ul>
+  </section>
+
+  <section aria-labelledby="h-forms">
+    <h2 id="h-forms">Forms</h2>
+    <div class="chips" role="tablist" id="form-tabs">
+      <button role="tab" data-form="incident" aria-selected="true">Incident report</button>
+      <button role="tab" data-form="dale" aria-selected="false">DA-LE screen</button>
+      <button role="tab" data-form="evidence" aria-selected="false">Evidence log</button>
+    </div>
+    <div id="form"></div>
+  </section>
+
+  <section aria-labelledby="h-transcript">
+    <h2 id="h-transcript">Transcript</h2>
+    <p class="muted">Scripted, with synthetic voices. Tap a line to hear it.</p>
+    <ol id="transcript" class="transcript"></ol>
+  </section>
+
+  <section aria-labelledby="h-eval">
+    <h2 id="h-eval">Eval</h2>
+    <div id="eval"></div>
+  </section>
+
+  <section aria-labelledby="h-limits" class="limits">
+    <h2 id="h-limits">Limits</h2>
+    <ul>
+      <li>The transcript is scripted and the voices are synthetic, so transcription and speaker-separation errors are untested. Only the misheard-words variant probes this.</li>
+      <li>Fictional scenario. Not legal advice. Not affiliated with Axon.</li>
+      <li>The DA-LE questions are shown as paraphrases. The form's own wording may not be reproduced without permission; see <a href="https://clevelandohio.gov/sites/clevelandohio/files/policies-procedures/5.05.01A.pdf?rev=230622" target="_blank" rel="noopener">form 5.05.01A</a>.</li>
+      <li>Statute text is from codes.ohio.gov as fetched on the build date. Check each clause link before relying on it.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p id="built" class="muted"></p>
+</footer>
+
+<audio id="player" preload="none"></audio>
+<script src="data/bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

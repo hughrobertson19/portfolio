@@ -124,7 +124,29 @@ code{font:.88em var(--mono);background:var(--accent-soft);padding:1px 6px;border
 .bg b{color:var(--ink);font-weight:600}
 footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:20px;font-size:.95rem}
 
+/* Close-Out case study (issue #49) */
+.cs{display:flex;flex-direction:column;gap:16px}
+.cs .lead{display:flex;flex-direction:column;gap:12px}
+.cs .summary{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--accent);font-weight:650;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.three{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:64ch}
+.three b,.why b{font-weight:650}
+.cs video{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.bn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bn>div{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bn ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.built{border:2px solid var(--pass)}
+.built .tag{color:var(--pass)}
+.next{border:2px dashed var(--warn);background:var(--warn-soft)}
+.fine{font-size:.88rem;color:var(--muted)}
+.how summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+.how ul{margin:4px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.hero h2{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.15}
+
 @media (max-width:720px){
+  .bn{grid-template-columns:1fr}
   .wall{grid-template-columns:1fr;gap:8px}
   .brick{min-height:0;flex-direction:row;justify-content:center;gap:10px;padding:10px}
   .step{grid-template-columns:1fr}
@@ -147,9 +169,57 @@ footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--lin
 
 <main>
 
+<section class="cs" id="close-out" aria-labelledby="h-co">
+  <div class="lead plain">
+    <p class="eyebrow">Latest build</p>
+    <h1 id="h-co">Close-Out: one call fills every form.</h1>
+    <p class="summary">After a family violence call, an officer types the same facts into form after form. Close-Out takes the call's transcript and fills the incident report, the risk screen and the evidence log at once, and shows the line each answer came from.</p>
+  </div>
+  <div class="cta plain">
+    <a class="btn primary" id="co-demo" href="close-out/">Try the demo</a>
+    <a class="btn" id="co-watch" href="#co-video">Watch the 90-second walkthrough</a>
+  </div>
+  <ul class="three plain">
+    <li><b>The problem.</b> After a family violence call, the same facts go into several forms by hand, and it is easy to miss a question the law or policy requires.</li>
+    <li><b>What I built.</b> A working demo that turns one call's transcript into three filled forms, checks every quote against the transcript, and lists what to do before leaving the scene.</li>
+    <li><b>Proof.</b> 79 of 79 expected results across 6 test variations. A checker caught the model stitching quotes together from different lines, and the fix was proven before release.</li>
+  </ul>
+  <p class="why plain"><b>Why me.</b> I spent seven years as a police officer in Australia writing these reports myself.</p>
+  <video id="co-video" controls playsinline muted preload="metadata" poster="close-out/video/poster.jpg" width="390" height="760" aria-label="Close-Out walkthrough, no sound">
+    <source src="close-out/video/walkthrough.mp4" type="video/mp4">
+  </video>
+  <div class="bn">
+    <div class="built">
+      <p class="tag">Built</p>
+      <ul>
+        <li>A call transcript to three filled forms, with every quote checked word for word</li>
+        <li>Eight law and policy checks, each linked to the clause it comes from</li>
+        <li>A before you leave list of what is missing or unclear</li>
+      </ul>
+    </div>
+    <div class="next">
+      <p class="tag warn">Next, not built yet</p>
+      <ul>
+        <li>A scene debrief loop: a briefing before the job, a debrief on the phone before leaving, and each debrief feeds the next officer's briefing</li>
+        <li>The case file for the prosecutor, drafted for the officer to review and approve before anything is sent</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">Fictional scenario and synthetic voices. Not legal advice. Not affiliated with Axon.</p>
+  <details class="how">
+    <summary>How it was built</summary>
+    <ul>
+      <li>I planned the work and made the safety calls. Claude Code wrote most of the code.</li>
+      <li>A checker looks for every quote, word for word, in the transcript lines it cites. A quote it cannot find is marked missing, whatever the model claimed.</li>
+      <li>The law and policy checks are computed by code from checked facts only, so the model never grades itself.</li>
+      <li>Test set: 6 variations of the call, each with expected results. All 79 were met in one run with <code>claude-opus-5-5</code> on 2 Dec 2026, at commit <code>193bbeb</code>.</li>
+    </ul>
+  </details>
+</section>
+
 <section class="hero">
   <p class="eyebrow">How I check AI agents</p>
-  <h1>Agents should not be able to grade their own homework.</h1>
+  <h2>Agents should not be able to grade their own homework.</h2>
   <p class="lede">If an AI agent can chase its own score, the score stops meaning anything. That is <strong>Goodhart's law:</strong> when a measure becomes a target, it stops being a good measure. Below is how I keep agents apart from the code that scores them, and how I test the product every night. It is part of Shayke, an applied learning project I built with AI coding agents in my own time. It has no customers.</p>
 </section>
 
