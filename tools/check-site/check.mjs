@@ -47,7 +47,7 @@ function checkSize() {
 }
 
 // A tiny static server for the repo root, so the page loads as it does on Cloudflare Pages.
-const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".css": "text/css", ".js": "text/javascript" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".css": "text/css", ".js": "text/javascript", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".mp4": "video/mp4" };
 function serve() {
   const server = createServer((req, res) => {
     let path;
