@@ -2,6 +2,19 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-03: Will the Close-Out walkthrough video play inline on iPhone Safari from Cloudflare Pages?
+
+- Safari and iOS fetch video with HTTP range requests, and Cloudflare documents a case where its cache answers them with weak ETags and "Safari may reject the cached response entirely", so the video fails or shows black; its fix is two cache rules for `*.mp4` (strong ETags, then bypass cache). [Certain on the doc; Guessing that it applies to Pages] https://developers.cloudflare.com/cache/troubleshooting/mp4-videos-on-ios-and-safari/
+- Tonight the PR #56 preview answered a `Range: bytes=0-1` request for `walkthrough.mp4` with 200 and the whole file, twice, while aihugh.org answered the same request for `og.png` with 206 (Composio workbench). [Certain on what was seen; Guessing why]
+- What it means here: the phone Hand test (PR #56 step 3) is the proof. If the video will not play inline, the next steps are a cache rule (a Cloudflare setting, Hugh's) or a smaller video; no PLAYBOOK change until one of them is shown to work.
+
+## 2026-12-03 (folded from issue #52, night research): Naming the pilot venue and showing its results
+
+- A customer quote used to promote a service is an endorsement under 16 CFR 255.0(b) ("product" includes a service, 255.0(d)); a result well above typical needs a typical results disclosure (Example 11). [Certain on the text; Likely it applies to a quote on the page] https://www.law.cornell.edu/cfr/text/16/255.0
+- An endorsement must reflect the endorser's honest opinion, and a connection a reader would not expect (a friend, a relative, a free or discounted service) should be disclosed clearly; the Guides do not have the force of law but show how the FTC reads the FTC Act. [Certain] https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking
+- No US rule found that needs a client's permission to name it in a portfolio; it is a contract and relationship question. A UK practice article advises written approval before using a client's metrics or testimonials. [Likely; UK general article] https://sprintlaw.co.uk/articles/freelancer-portfolio-rights/
+- What it means here: until the venue owner gives a short written OK (kept with the business records, not in this repo), the page keeps "a bar" and shows no numbers. With the OK: name only as approved, show only approved counts labelled as an early read from one venue, keep any quote word for word, and disclose any connection beside it. All public wording, so a NEEDS HUGH: copy pull request. Not legal advice. Proposal #55 is the ask.
+
 ## 2026-12-02: How should the page present a demo built on made up data?
 
 Question from VISION ("True", "Links work") and issue #49: Close-Out, a scene debrief demo with made up data, may get a portfolio entry once Hugh makes it public. Four practitioner pages, read by a Sonnet research subagent tonight; a fifth (NN/g) was rate limited. Evidence is thin: blogs of mixed rigour, no primary hiring data.
