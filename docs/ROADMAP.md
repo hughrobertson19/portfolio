@@ -67,3 +67,13 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 - Queue hygiene: no approved-tonight issue has a build pull request. Hard labels: none. Needs Hugh as issues: none.
 - Usage: the 2 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
 - Access: plain `git clone` worked (public repo); the docs commit went through the Composio GitHub tools.
+
+## Planner notes (3 Dec 2026)
+
+- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Items 1, 2, 3 and 5 still wait on Hugh: PR #4, PR #26, PR #30 (and PR #42 Dependabot). Nothing in the milestone is left for a fleet to build; the target date is tomorrow, so Hugh decides at the 4:30 close-out whether it moves.
+- Approved tonight (1, set by Hugh): #49 (Axon scene-debrief demo for the Ani chat, Fri 4 Dec 1pm). The planner approved none: #38 (weekly link check) is a new automation in `.github/` and needs Hugh's yes; #15, #16, #20 and #39 already have pull requests or are merged.
+- Queue hygiene: no other approved-tonight issue. Hard labels: none.
+- Pile-up check: four pull requests wait on Hugh (#4, #26, #30, #42), none titled go live; no new visible item approved.
+- Needs Hugh in this repo: none as issues.
+- Usage: the 3 Dec 22:05 Usage check was not readable, so the low-usage rule is not applied.
+- Access: existing public clone (`git clone` worked, public repo) for reading; writes through Composio GitHub tools.
