@@ -34,6 +34,7 @@ How agents work in this repo. Short, and changed only when a finding is clear (s
 - No private repo details or links, client data, client staff names, guest data, venue names Hugh has not cleared, or criticism of any former employer.
 - **Project write up format** (24 Nov 2026, RESEARCH.md; "How it was tested" added 28 Nov): Problem; For whom; What was built; One decision and its trade off; How it was tested (an eval, a baseline or a pilot check, only if on record); Result on record, or the plain status if there is none; Exhibit (a public link, or a screenshot or walkthrough Hugh approves). Lead with who it was for and what changed for them. Keep each one short.
 - Public text: US English, no em or en dashes, no hyphens as punctuation.
+- A review or rating result never says or implies that reviews were rewarded or filtered (Google bans incentivised reviews and review gating), and keeps its time window and number of venues beside the figure (RESEARCH.md 4 Dec).
 
 ## Access notes
 
