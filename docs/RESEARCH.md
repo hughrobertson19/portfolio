@@ -2,6 +2,15 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-04: Presenting a small pilot result so it reads as credible
+
+Question (VISION, how employers read a portfolio; asked because PR #64 leads the home page with a three week review count): how should one unnamed venue's early numbers be shown, and what review rules must the system respect if an interviewer asks?
+
+- Google's contribution policy bans incentivised reviews (no payment, discount or free goods for a review) and review gating ("selectively solicit positive reviews" or discourage negative ones). A loyalty plus review system must not reward the review itself and must send every guest the same prompt. [Certain] https://support.google.com/contributionpolicy/answer/7400114 . One forum post asks whether the Maps gating wording changed; not opened, so check the policy page itself before quoting it. [Guessing] https://www.seroundtable.com/google-removes-maps-review-gating-policy-34002.html
+- Put the time window and the base beside the number, before and after with units, and pair it with a short account of what was done; "numbers show scale, stories show significance". [Guessing, one practitioner blog] https://scale.jobs/blog/how-to-measure-project-impact-in-portfolios
+- No source found on attribution caveats or anonymised clients for portfolios; stating "one venue, three weeks, no control" is inference. [Guessing]
+- What it means here: PR #64 already keeps the window ("first three weeks of the pilot") and "one venue" beside the counts; PR #64 question 5 asks Hugh to confirm the reward is not tied to a review. PLAYBOOK copy rules gain one line from the Google finding (the only clear one).
+
 ## 2026-12-03: Will the Close-Out walkthrough video play inline on iPhone Safari from Cloudflare Pages?
 
 - Safari and iOS fetch video with HTTP range requests, and Cloudflare documents a case where its cache answers them with weak ETags and "Safari may reject the cached response entirely", so the video fails or shows black; its fix is two cache rules for `*.mp4` (strong ETags, then bypass cache). [Certain on the doc; Guessing that it applies to Pages] https://developers.cloudflare.com/cache/troubleshooting/mp4-videos-on-ios-and-safari/
