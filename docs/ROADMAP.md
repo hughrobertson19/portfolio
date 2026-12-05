@@ -51,29 +51,17 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 
 Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
 
-## Planner notes (1 Dec 2026)
+16. **Home page leads with the bar pilot and Close-Out, and lists forward deployed engineer.** PRODUCT. Hugh, 4 Dec. Public wording about Hugh, so an unmerged "NEEDS HUGH: go live" pull request with a preview and a 2 minute phone hand test (R1 and R2). Status: approved tonight, set by Hugh ([#60](https://github.com/hughrobertson19/portfolio/issues/60)).
+17. **Docs: remove names, employers and meeting dates from this public repo's docs, and add a check.** SECURITY. Decision 0007. Approved tonight, normal merge rules ([#62](https://github.com/hughrobertson19/portfolio/issues/62); source [#61](https://github.com/hughrobertson19/portfolio/issues/61)).
+18. **Per-application pages: an unlisted `for/<company>/` page that leads with the build that fits that company.** PRODUCT. Hugh's 4 Dec ruling ([decision 0016](decisions/0016-per-application-pages.md)); contract on [#58](https://github.com/hughrobertson19/portfolio/issues/58); not approved tonight (visible, and the pile-up rule holds).
 
-- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Items 1, 2, 3 and 5 wait on Hugh: PR #4, PR #26, PR #30; PR #42 (Dependabot) also waits. Item 4 is met. Nothing in the milestone is left for a fleet to build.
-- Approved tonight: #46 (MAINTAIN, docs drift test, normal merge rules; no guarded path). Everything else planned is built and waiting (#15, #20, #39) or is a guarded new automation that needs Hugh's yes (#38).
-- Queue hygiene: no issue with approved-tonight has an open or merged pull request. Hard labels: none. Four NEEDS HUGH pull requests are waiting (#4, #26, #30, #42), so no new visible item is approved.
-- Needs Hugh in this repo: none as issues; the four pull requests are the asks.
-- Usage: the 1 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
+## Planner notes (4 Dec 2026)
 
-## Planner notes (2 Dec 2026)
-
-- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Nothing in it is left for a fleet to build: PRs #4, #26, #30 and #42 wait for Hugh.
-- Approved tonight: none. No planned issue qualifies: #15, #20 and #39 are built, #16 is built and merged, #38 is a second guarded new automation that needs Hugh's yes. Four NEEDS HUGH pull requests are waiting, so under the pile-up rule no new visible item is approved either.
-- Issue #49 (a build request) is on hold by its own comment; it carries no approved-tonight label and the planner adds none.
-- Queue hygiene: no approved-tonight issue has a build pull request. Hard labels: none. Needs Hugh as issues: none.
-- Usage: the 2 Dec 22:06 Usage check was not readable, so the low-usage rule is not applied.
-- Access: plain `git clone` worked (public repo); the docs commit went through the Composio GitHub tools.
-
-## Planner notes (3 Dec 2026)
-
-- Milestone "Current roles and recent projects live" (target Fri 4 Dec) is confirmed (#9). Items 1, 2, 3 and 5 still wait on Hugh: PR #4, PR #26, PR #30 (and PR #42 Dependabot). Nothing in the milestone is left for a fleet to build; the target date is tomorrow, so Hugh decides at the 4:30 close-out whether it moves.
-- Approved tonight (1, set by Hugh): #49 (Axon scene-debrief demo for the Ani chat, Fri 4 Dec 1pm). The planner approved none: #38 (weekly link check) is a new automation in `.github/` and needs Hugh's yes; #15, #16, #20 and #39 already have pull requests or are merged.
-- Queue hygiene: no other approved-tonight issue. Hard labels: none.
-- Pile-up check: four pull requests wait on Hugh (#4, #26, #30, #42), none titled go live; no new visible item approved.
-- Needs Hugh in this repo: none as issues.
+- Milestone "Current roles and recent projects live" is confirmed (#9), target Fri 4 Dec (today). Item 4 is met. Close-Out is live one level down (merged 4 Dec per the issue #59 note); items 1, 2, 3 and 5 still wait on Hugh: PR #4, PR #26, PR #30 (and PR #42 Dependabot). Hugh decides at the close-out whether the date moves. When PRs #4, #26 and #30 are decided, the planner proposes the next milestone.
+- Approved tonight (2, one by the planner): #60 (home page leads with the pilot and Close-Out; Hugh's, guarded public wording, unmerged NEEDS HUGH go live pull request) and #62 (docs scrub, SECURITY, planner). Hard labels: none.
+- Queue hygiene: no approved-tonight issue has a pull request.
+- Pile-up check: four NEEDS HUGH pull requests wait (#4, #26, #30, #42). #60 is Hugh's own request; the planner adds no other visible item.
+- Docs are public: this note names no person or employer on purpose (decision 0007, [decision 0015](decisions/0015-public-docs-name-nobody.md)).
+- Needs Hugh as issues: none.
 - Usage: the 3 Dec 22:05 Usage check was not readable, so the low-usage rule is not applied.
-- Access: existing public clone (`git clone` worked, public repo) for reading; writes through Composio GitHub tools.
+- Access: Composio GitHub tools (`mcp__claude-code-remote__add_repo` is not in the session; no existing checkout).
