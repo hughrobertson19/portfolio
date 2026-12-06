@@ -1,67 +1,92 @@
-# Roadmap
+# Operations
 
-The plan for aihugh.org. The Planner and Hugh own this file; the fleet builds only from approved-tonight issues or planned issues inside the current milestone below. Next milestones need Hugh's yes before any work starts. Ship rules: [R1 guarded builds](decisions/0001-guarded-builds.md), [R2 go live and visual review](decisions/0002-go-live-and-visual-review.md), [R3 usage low](decisions/0003-credits-low.md). How a build runs: [plan gate](decisions/0013-plan-gate-run-by-claude.md) and [reuse first](decisions/0014-reuse-open-source-first.md).
+Every recurring job in the business, newest ruling wins. One row per job: who does it today, whether it runs without Hugh, and the issue that moves it one step closer to running itself. The aim (Hugh, 25 Nov 2026): Hugh sells in person by day; everything else runs in the background and reaches him as a yes or no.
 
-## Current milestone (confirmed by Hugh, 24 Nov 2026, issue #9)
+Hugh's two gates never move: he approves what gets built, and nothing a venue, guest or staff member sees goes live or gets sent without his hand test or his approval of the exact text.
 
-**Current roles and recent projects live.** Target: Fri 4 Dec 2026.
+## Selling
 
-Done when:
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Prepare the next venue (brief, baseline, proposed never-sell list) | Nightly, one venue | A scheduled drafts-only job, to Hugh's Drive | Yes (from 2 Dec 2026) | Hugh reads the brief before a visit |
+| Visit and pitch a venue | Weekday afternoons | Hugh, in person | No, and it should not | None: this is the job the rest exists to free up |
+| Log the visit (what the venue has and lacks, photos) | After each visit | Hugh debriefs by voice, Claude writes the record | Partly | [HUGH TO CONFIRM] a fixed debrief form |
+| Follow up after a visit | Per visit | Claude drafts, Hugh approves and sends | Partly | Daily approval batch (decision 2026-11-28, email and text rules) |
+| Selling beyond the first owner's venues | Parked until after the 15 Dec review | Nobody | Parked | decision 2026-11-25, selling parked |
 
-1. Pull request 4 is reviewed by Hugh and merged or replaced.
-2. The page lists the current target roles and the recent projects.
-3. The line saying the agent fleet is paused is corrected.
-4. The site check runs on every pull request.
-5. This repository holds only public material.
+## Onboarding a venue
 
-Status on 30 Nov 2026 (Planner; the 29 Nov notes below still hold unless corrected here): PRs #4, #26, #30 and #42 are all open and wait for Hugh; nothing in this milestone is left for a fleet to build.
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Collect what the venue must supply (links, logo, staff first names, who gets notes) | Once per venue | Hugh, one meeting, from a printed pack | No | Intake form that sets up venue two (ROADMAP, R4c) |
+| Create the venue's page and settings | Once per venue | Hugh with `npm run new-venue`, then the fleet | Partly | Intake form output feeds `new-venue` |
+| Set up the counts sheet and the note relay in the venue's or our Google account | Once per venue | Hugh, by hand, from MORNING.md | No | [HUGH TO CONFIRM] one script that creates both |
+| Get our own user on the venue's POS and listings | Once per venue or group, at the setup visit | Hugh asks once for the named Toast access pack at every venue in the group, the venue grants | No | The venue has to grant it; record which permissions are confirmed (decision 2026-12-02, Toast access pack) |
+| Go-live check (every printed code read back, page and counts answer) | Before go-live and after each reprint | `npm run check-live`, then Hugh scans three by phone | Partly | Runs in the deploy workflow (issue 69) |
+| Design the venue's page from its own brand | Once per venue, redone between seasons | Claude drafts three directions, Hugh picks | Partly | Season Two design (issue 93); then a reusable DESIGN.md per venue |
 
-Status on 29 Nov 2026 (Planner):
+## Printing and the staff card kit
 
-- Item 1: waits for Hugh (PR #4, review session Tasks row 560, due Mon 30 Nov).
-- Item 2: drafted in PR #4; ships when Hugh merges it.
-- Item 3: built, PR #26 "NEEDS HUGH: copy" (issue #15), with three questions for Hugh; waits for his yes.
-- Item 4: met. PR #10 merged 25 Nov 2026; `.github/workflows/check-site.yml` runs on every pull request and on pushes to `main`. It blocks a merge only once branch protection requires it (docs/SECURITY.md item 1, Hugh's setting).
-- Item 5: built, waits for Hugh. PR #30 "NEEDS HUGH: keep repo files off the site" (issue #20) redirects `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*` and adds a tenth site check line. Also open: where private ops notes live [VERIFY with Hugh, due Mon 30 Nov].
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Make the print files (card board, manager list, table and receipt codes) | Once per venue, then on staff changes | The build writes them; Hugh checks the proof | Partly | None open |
+| Order, laminate and hang | Once per venue | Hugh, by hand | No | [HUGH TO CONFIRM] a print shop that ships to the venue |
+| Reprint when staff join or leave | As needed | A manager tells Hugh; Hugh reprints | No | A manager form that adds a name to a spare card (idea) |
 
-## Next milestones (need Hugh's yes)
+## Staff training and the monthly contest
 
-- An exhibit per project (a screenshot or short walkthrough Hugh approves), since the source repos are private (VISION.md). Needs Hugh's yes.
-- A watch on aihugh.org itself once the fleet's network can reach it. Needs Hugh's yes.
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Launch briefing (rules, prizes, how to offer the card) | Each season start | Hugh: one email to everyone, then individual texts | No | Fleet drafts both from the rulebook; Hugh sends |
+| Set the month's team goal and prizes | Monthly, by the venue's managers | The managers tell Hugh; Hugh edits config | No | Goal from the venue's `cup.json` (issue 56) |
+| Scoreboard during the month | Weekly | Hugh runs `npm run cup-report` by hand | No | Scheduled draft once the report rework merges (issue 56) |
+| Confirm loyalty sign-ups against the POS | Weekly and at month end | Hugh exports from the POS by hand; the tool checks | No | Issues 81 and 82; an export with no hands is [VERIFY] possible |
+| Fairness checks (odd patterns, taps against new reviews) | Nightly and weekly | Nobody yet | No | Issues 73 and 49 |
+| Month-end sheet, manager signs, prizes paid through the venue's payroll | Monthly | Hugh prepares, a manager signs, the venue pays | No | Month-end report from the same tool (issue 56) |
+| Season rollover at 4am on the 1st | Monthly | Counting rolls over by itself; Hugh hides last month's tabs by hand | Partly | [HUGH TO CONFIRM] a rollover script |
+| Changes to rules, scoring or what people see | Only between seasons | Hugh rules, the fleet builds, Hugh hand-tests | By design, no | PLAYBOOK, Rules that bind every change |
 
-## Backlog
+## Numbers for the venue
 
-Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINTAIN, SECURITY. Status: idea, planned, approved, built.
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Weekly numbers to the venue's managers | Weekly | Built as a script, run by hand, not yet sent to anyone | No | Issue 95, then the scheduled Monday draft and "Approve send" row (ROADMAP, R4b) |
+| Monthly results text (headline numbers and the PDF link) to the owner and the venue's managers; for the owner, the one message they get | Monthly, on the 1st | Nobody yet | No | Issue 94 (owner contact rhythm) and decision 2026-12-02 (Cup feel, winner poster) |
+| Before and after numbers for each venue (reviews, sign-ups, turnover) | At the start and end of each season | Hugh and Claude read them live | No | Success bar report (ROADMAP 6f) |
+| Early warning when a venue's taps or sign-ups drop | Weekly | Nobody yet | No | Issue 92 |
+| Mid-season review with the owner | Once per season | Hugh, in person | No, and it should not | None |
 
-1. **Full copy refresh (roles and three project write ups).** PRODUCT. The page employers open is a month out of date; milestone items 1 and 2. Status: built, PR #4, waiting for Hugh (issue #1).
-2. **Correct the agent fleet status line.** PRODUCT. A stale claim on the page undercuts every true one; milestone item 3. Status: built, PR #26, waiting for Hugh (issue #15).
-3. **Keep repo files off aihugh.org: redirect `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*`, with a check that every repo file is covered.** SECURITY (SECURITY.md item 10); milestone item 5. Touches `_redirects`, so R1. Status: built, PR #30, not merged (issue #20). The lasting alternative, a `site/` folder as the Cloudflare build output directory, is a Cloudflare setting and Hugh's call (RESEARCH.md 27 Nov). After a merge, decision 0009 needs "9 of 9" changed to 10 of 10.
-4. **Commit a lockfile for tools/check-site, install with npm ci.** SECURITY (SECURITY.md item 9). Status: built and merged, PR #33, 29 Nov (issue #16, open for Hugh to close).
-5. **Branch protection on `main` requiring `guard` and `check-site`.** SECURITY (SECURITY.md item 1). Without it the two workflows report but cannot stop a merge. A repo setting only Hugh changes. Status: idea, waiting on Hugh.
-6. **LinkedIn, resume and a short call line in the PR #4 review.** PRODUCT. Recruiters look for a way to reach Hugh (RESEARCH.md 27 Nov). Public wording, so Hugh decides in the PR #4 review session. Status: idea (proposal #25).
-7. **Weekly draft of project write up updates from the other repos' STATE stories.** AUTOMATE. Stops the page drifting out of date again (VISION.md "Current"). Public wording and a new automation, so R1 and R2, never merged by the fleet. Status: idea, needs Hugh's yes (proposal #23).
-8. **Weekly scheduled link check.** AUTOMATE. Runs `npm run check:online` so a dead outbound link is caught without anyone opening the page (VISION.md "Links work"). New automation and a `.github/` file, so R1 and R2. Status: planned, not approved (second guarded item tonight; issue #38).
-9. **Exhibit per project.** PRODUCT. Private repos mean a stranger cannot open the code (RESEARCH.md, 24 and 26 Nov). Next milestone, needs Hugh's yes. Status: idea.
-10. **Staff contest board exhibit with made up data.** PRODUCT. A game mechanic shown on the page, so Hugh designs it. Status: idea (proposal #22), with item 9.
-11. **One page or a page per project.** PRODUCT. Research is thin and mixed (RESEARCH.md, 25 Nov); Hugh decides. Status: idea.
-12. **Playwright 1.63.0 to 1.65.1 in `tools/check-site`.** MAINTAIN. Minor update, only `package.json` and the lockfile; GitHub's runner is the proof because the fleet shell cannot download a newer browser. Status: built and merged 30 Nov (PR #41, normal merge rules; issue #37).
-13. **Dependabot version updates for `tools/check-site` (npm, weekly, no majors).** SECURITY (SECURITY.md item 8). The repo API shows `dependabot_security_updates` disabled on 29 Nov; alerts [VERIFY in settings]. Adds `.github/dependabot.yml`, so R1. Status: built 30 Nov, PR #42 "NEEDS HUGH: Dependabot version updates for the site check", waiting for Hugh; never merged by the fleet (issue #39, approved-tonight removed 30 Nov).
-15. **Test: the site check count quoted in docs always matches `tools/check-site`.** MAINTAIN. Stops "All 9 checks passed" drifting once PR #30 makes it 10. Tests and docs only. Status: approved tonight, 1 Dec (issue #46); normal merge rules.
-14. **Delete branches `fleet/2026-11-25-guard-dryrun` and, once PR #26 is decided, `fleet/2026-11-27-pr15-screens`.** MAINTAIN. The fleet only deletes branches it merged, so these are Hugh's. Status: idea.
+## Guest notes and alerts
 
-Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Pass a guest's note to the managers | Every note | The note relay emails the managers and Hugh | Yes (email, from 1 Dec 2026) | Texts to the manager on shift once the text service is verified (issue 77, pull request 20) |
+| Keep the Workwalk copy of notes (no contact details) | Every note | The note relay | Yes | A monthly "what your guests told you" page (idea) |
+| Text consent from managers | Once per manager | Hugh, a signed form at the venue | No | Issue 25 (a join page that is also the opt-in) |
 
-16. **Home page leads with the bar pilot and Close-Out, and lists forward deployed engineer.** PRODUCT. Hugh, 4 Dec. Public wording about Hugh, so an unmerged "NEEDS HUGH: go live" pull request with a preview and a 2 minute phone hand test (R1 and R2). Status: approved tonight, set by Hugh ([#60](https://github.com/hughrobertson19/portfolio/issues/60)).
-17. **Docs: remove names, employers and meeting dates from this public repo's docs, and add a check.** SECURITY. Decision 0007. Approved tonight, normal merge rules ([#62](https://github.com/hughrobertson19/portfolio/issues/62); source [#61](https://github.com/hughrobertson19/portfolio/issues/61)).
-18. **Per-application pages: an unlisted `for/<company>/` page that leads with the build that fits that company.** PRODUCT. Hugh's 4 Dec ruling ([decision 0016](decisions/0016-per-application-pages.md)); contract on [#58](https://github.com/hughrobertson19/portfolio/issues/58); not approved tonight (visible, and the pile-up rule holds).
+## Billing
 
-## Planner notes (4 Dec 2026)
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Venue terms signed | Once per venue | Not written yet | No | [HUGH TO CONFIRM] who drafts them; nothing is billed before the 15 Dec review |
+| Invoice and collect | Annual by default (not yet ruled), monthly on request | Not set up | No | Payment provider account, then one invoice template |
+| Record every dollar in or out | Same day | Claude adds one row to the money inbox | Partly | None open |
+| Sales rep commission | Per sale | Nobody yet (no reps) | No | decision 2026-11-29, sales reps |
 
-- Milestone "Current roles and recent projects live" is confirmed (#9), target Fri 4 Dec (today). Item 4 is met. Close-Out is live one level down (merged 4 Dec per the issue #59 note); items 1, 2, 3 and 5 still wait on Hugh: PR #4, PR #26, PR #30 (and PR #42 Dependabot). Hugh decides at the close-out whether the date moves. When PRs #4, #26 and #30 are decided, the planner proposes the next milestone.
-- Approved tonight (2, one by the planner): #60 (home page leads with the pilot and Close-Out; Hugh's, guarded public wording, unmerged NEEDS HUGH go live pull request) and #62 (docs scrub, SECURITY, planner). Hard labels: none.
-- Queue hygiene: no approved-tonight issue has a pull request.
-- Pile-up check: four NEEDS HUGH pull requests wait (#4, #26, #30, #42). #60 is Hugh's own request; the planner adds no other visible item.
-- Docs are public: this note names no person or employer on purpose (decision 0007, [decision 0015](decisions/0015-public-docs-name-nobody.md)).
-- Needs Hugh as issues: none.
-- Usage: the 3 Dec 22:05 Usage check was not readable, so the low-usage rule is not applied.
-- Access: Composio GitHub tools (`mcp__claude-code-remote__add_repo` is not in the session; no existing checkout).
+## Support
+
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| A manager reports a problem | As it happens | They text Hugh | No | [HUGH TO CONFIRM] one support address, read by a daily job that drafts the reply |
+| Know the page or the counts stopped before the venue does | All day | Nightly checks only | Partly | Issue 6 (daytime alert) |
+| A broken thing fixed | As needed | The fleet builds; a fix can go live any day on Hugh's DEPLOY | Partly | Issue 69 (deploy on DEPLOY with rollback) |
+
+## Building and keeping it running
+
+| Job | How often | Who does it today | Runs without Hugh? | Next step |
+|---|---|---|---|---|
+| Turn Hugh's decisions into issues and docs | Nightly | The Planner | Yes | None |
+| Build, test and review | Nightly, three waves | The fleet | Yes, up to the pull request | Fleet method v3 (issue 88) |
+| Hand test and DEPLOY | Daily close-out | Hugh, on his phone | No, by design | Keep each hand test to two minutes |
+| Dependencies, secrets and security checks | Nightly | The fleet | Yes | SECURITY.md, hardening list |
+| Research best practice | Nightly | The fleet, into RESEARCH.md | Yes | None |
