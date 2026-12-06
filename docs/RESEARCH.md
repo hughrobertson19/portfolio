@@ -2,6 +2,18 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-05: What does rewriting git history achieve for names already in a public repo's old commits?
+
+Question (decision 0015; PR #68 tonight removed names and meeting dates from the current notes, but old commits still hold them): does a history rewrite help, and what does it cost? Two primary sources read.
+
+- A force push alone leaves old commits reachable by SHA in cached views on GitHub and through pull requests that reference them. [Certain] https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+- Forks and other people's clones keep the old commits; GitHub says it cannot remove data from other users' clones. [Certain] (same page)
+- Purging cached views and pull request references needs GitHub Support, which can dereference or delete affected pull requests and run garbage collection; dereferencing keeps pull request bodies and comments, so text quoted there stays. [Certain] (same page)
+- GitHub says Support "won't remove non-sensitive data"; whether names count is GitHub's call. [Certain] (same page)
+- A rewrite needs a mirror force push (branch protection off for the push) and gives every commit a new SHA, so commit hashes cited in STATE.md, issues and pull requests stop matching; `refs/pull/` refs cannot be rewritten by the owner. [Certain] (same page) and https://github.com/newren/git-filter-repo
+- No source read says moving non-secret notes to a private repo is the simpler route. Moving them would stop future notes going public but would leave the old public history as it is. [Likely]
+- What it means here: a rewrite removes the text from this repo's own branches only, breaks the SHAs the notes rely on, and may not get Support's help for names. These are inputs to Hugh's decision 0015 choice; the fleet does neither.
+
 ## 2026-12-04: Presenting a small pilot result so it reads as credible
 
 Question (VISION, how employers read a portfolio; asked because PR #64 leads the home page with a three week review count): how should one unnamed venue's early numbers be shown, and what review rules must the system respect if an interviewer asks?
