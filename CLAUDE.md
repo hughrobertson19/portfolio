@@ -18,7 +18,7 @@ aihugh.org: Hugh Robertson's one page portfolio, the page employers open to chec
 cd tools/check-site
 npm ci
 npx playwright install chromium   # once per machine
-npm run check        # must end "All 9 checks passed."
+npm run check        # must end "All 8 checks passed."
 ```
 
 Paste the raw output into every pull request. `SITE_DIR=<folder>` checks another copy of the page.
