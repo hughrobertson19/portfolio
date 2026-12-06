@@ -13,4 +13,4 @@ Hugh's goal is accuracy and only a few messages to act on each day; seeing the c
 
 ## Source
 
-Hugh, Today chat, 25 Nov 2026 (8:37pm to 9:33pm ET), as recorded in the Planner scheduled task ("Hugh's overnight rulings", R2).
+Hugh, 25 Nov 2026, as recorded in the Planner scheduled task ("Hugh's overnight rulings", R2).

@@ -19,4 +19,4 @@ Hugh wants the fleets to move without waiting on him, and to spend his attention
 
 ## Source
 
-Hugh, Today chat, 29 Nov 2026 (issue #36).
+Hugh, 29 Nov 2026 (issue #36).

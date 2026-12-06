@@ -13,4 +13,4 @@ Other fleets carry nearer term income work and keep building when usage is low (
 
 ## Source
 
-Hugh, Today chat, 25 Nov 2026 (8:37pm to 9:33pm ET), as recorded in the Planner scheduled task ("Hugh's overnight rulings", R3). Reworded 29 Nov 2026 by Hugh's ruling that replaces the 25 Nov credit wording (the file name keeps "credits" so existing links still work).
+Hugh, 25 Nov 2026, as recorded in the Planner scheduled task ("Hugh's overnight rulings", R3). Reworded 29 Nov 2026 by Hugh's ruling that replaces the 25 Nov credit wording (the file name keeps "credits" so existing links still work).
