@@ -13,4 +13,4 @@ Hugh wants the fleets building every night with as little of his input as possib
 
 ## Source
 
-Hugh, Today chat, 25 Nov 2026 (8:37pm to 9:33pm ET), as recorded in the Planner scheduled task ("Hugh's overnight rulings", R1). Related: the "NEEDS HUGH: copy" rule in docs/PLAYBOOK.md.
+Hugh, 25 Nov 2026, as recorded in the Planner scheduled task ("Hugh's overnight rulings", R1). Related: the "NEEDS HUGH: copy" rule in docs/PLAYBOOK.md.

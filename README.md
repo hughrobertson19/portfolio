@@ -33,6 +33,8 @@ It exits 0 only when every check passes. Set `SITE_DIR` to check another copy of
 
 `npm test` (same folder) runs the check once and fails if the check count quoted in `CLAUDE.md` or decision 0009 differs from the number it really ran, so a pull request never claims "All 9 checks passed" when the tool now runs 10 (issue #46). CI does not run it yet: that needs a line in `.github/workflows/check-site.yml`, a guarded file.
 
+`npm test` also scans the repo's notes (every `.md` under `docs/` and at the root) and fails on an email address, a phone number, a LinkedIn profile link, a person's name beside a chat, call, coffee or interview, or a date attached to a chat, meeting or interview, because this repo is public (issue #62). It is a heuristic, not one of the site checks: run `node doc-privacy.mjs` in the same folder to see the file, line and rule of each finding.
+
 Baseline on 24 Nov 2026: all 9 checks pass, and Lighthouse scores 100 in every category on mobile and desktop.
 
 ## Guards

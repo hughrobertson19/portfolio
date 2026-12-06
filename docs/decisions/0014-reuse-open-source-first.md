@@ -21,4 +21,4 @@ Writing less code means less to maintain and fewer new bugs; a well kept package
 
 ## Source
 
-Hugh, Today chat voice, 29 Nov 2026 (issue #35).
+Hugh, 29 Nov 2026 (issue #35).
