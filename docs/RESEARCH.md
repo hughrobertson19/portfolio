@@ -2,6 +2,18 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-06: How should unlisted per company pages stay out of search and still help?
+
+Question (decision 0016, issue #58, not yet approved): how should `for/<company>/` pages be kept out of search and away from other companies, and what makes one help a recruiter? Five sources read by a research subagent.
+
+- A meta robots `noindex` tag and an `X-Robots-Tag: noindex` header do the same job for Google; the header suits non HTML files. If robots.txt blocks the URL, Google never sees the `noindex` and can still list the bare URL from links. [Certain] https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- robots.txt is for crawl load, not for keeping a page out of Google. It is a public file, so a Disallow line would also list the path for anyone to read. [Certain] https://developers.google.com/search/docs/crawling-indexing/robots/intro
+- Cloudflare Pages applies `_headers` rules to static assets, so one `/for/*` rule can send `X-Robots-Tag: noindex`; matching rules are joined, up to 100 rules. A new `_headers` file is a guarded path (R1). [Certain] https://developers.cloudflare.com/pages/configuration/headers/
+- Leaving a URL out of a sitemap does not stop Google indexing it if it finds a link; `noindex` is the control. Still keep `/for/` out of any sitemap so it is not advertised. [Certain] https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+- `noindex` does nothing against someone typing `/for/<company>/`, so a company name slug is guessable. A short random suffix is a common obscurity step, but it is not security; anything sensitive needs a sign in. [Likely] (no primary source on how common it is)
+- Hiring managers do read personal sites and want a short bio, projects with decisions and results, and content relevant to the role; they dislike rambling and off topic material. No source says a per application page reads as effort or as spam. [Likely, one article] https://www.themuse.com/advice/can-a-personal-website-help-your-job-search-what-6-hiring-managers-really-think
+- What it means here: the smallest safe setup for #58 is a `_headers` rule `/for/*` with `X-Robots-Tag: noindex`, a meta robots `noindex` in each page, no `/for/` line in robots.txt or a sitemap, and a short random suffix on each slug if Hugh wants it harder to guess. Input for #58's plan gate; no PLAYBOOK change because #58 is not approved.
+
 ## 2026-12-05: What does rewriting git history achieve for names already in a public repo's old commits?
 
 Question (decision 0015; PR #68 tonight removed names and meeting dates from the current notes, but old commits still hold them): does a history rewrite help, and what does it cost? Two primary sources read.
