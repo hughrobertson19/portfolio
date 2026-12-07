@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Close-Out | Hugh Robertson</title>
+<meta name="description" content="Close-Out: one family violence call fills the incident report, the risk screen and the evidence log, and every answer shows the transcript line behind it.">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D141B" media="(prefers-color-scheme: dark)">
+<style>
+/* Unlisted page for one application (issue #75, decision 0016). Tokens and Close-Out styles copied from the home page. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#101C28; --muted:#4A5B6B; --line:#CBD5DE;
+  --accent:#0A5EA8; --warn:#A8470B; --warn-soft:#FBEBDD; --pass:#1E7A4F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D141B; --surface:#151F29; --ink:#E6EDF3; --muted:#9AAAB8; --line:#2A3947;
+    --accent:#5DB0F0; --warn:#F0A060; --warn-soft:#2D1F14; --pass:#5FCB93; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);padding-inline:20px}
+.wrap,main{display:flex;flex-direction:column;gap:40px}
+.wrap{max-width:760px;margin-inline:auto;padding-block:20px 56px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6.2vw,2.9rem);line-height:1.1}
+h2{font-size:1.45rem;line-height:1.2}
+p{margin:0}
+header{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px}
+.lead{display:flex;flex-direction:column;gap:12px}
+.summary{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--accent);font-weight:650;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--surface)}
+b{font-weight:650}
+video{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.bn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bn>div{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bn ul,.list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.tag{font:700 .78rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#built{border:2px solid var(--pass)}
+#built .tag{color:var(--pass)}
+#next{border:2px dashed var(--warn);background:var(--warn-soft)}
+#next .tag{color:var(--warn)}
+.fine{font-size:.88rem;color:var(--muted)}
+details summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:20px;font-size:.95rem}
+@media (max-width:720px){.bn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>Hugh Robertson</header>
+
+<main>
+
+<section aria-labelledby="h-co">
+  <div class="lead">
+    <p class="eyebrow">Latest build</p>
+    <h1 id="h-co">Close-Out: one call fills every form.</h1>
+    <p class="summary" id="summary">After a family violence call, Close-Out turns the call's transcript into the incident report, the risk screen and the evidence log at once, and every answer shows the transcript line behind it.</p>
+  </div>
+  <div class="cta">
+    <a class="btn primary" id="co-demo" href="/close-out/">Try the demo</a>
+    <a class="btn" id="co-watch" href="#co-video">Watch the 90-second walkthrough</a>
+  </div>
+  <p><b>Why me.</b> I spent seven years as a police officer in Australia writing these reports myself.</p>
+  <p><b>The aim.</b> Help officers build stronger cases, with fewer dropped. It helps the officer; it does not monitor them. It is made to sit beside the report tools officers already use, not to replace them.</p>
+  <video id="co-video" controls playsinline muted preload="metadata" poster="/close-out/video/poster.jpg" width="390" height="760" aria-label="Close-Out walkthrough, no sound">
+    <source src="/close-out/video/walkthrough.mp4" type="video/mp4">
+  </video>
+  <div class="bn">
+    <div id="built">
+      <p class="tag">Built</p>
+      <ul>
+        <li>A call transcript to three filled forms, with every quote checked word for word</li>
+        <li>Eight law and policy checks, each linked to the clause it comes from</li>
+        <li>A before you leave list of what is missing or unclear</li>
+      </ul>
+    </div>
+    <div id="next">
+      <p class="tag">Next, not built yet</p>
+      <ul>
+        <li>A scene debrief: while the officer is still on scene, a quiet buzz through the app they already carry lists only the gaps, questions not asked or not really answered. One last buzz before they leave, so they can ask the last questions.</li>
+        <li>Evidence prompts as reminders, never claims: "Photo of the injuries?" or "Ask about neighbors' CCTV?"</li>
+        <li>Later, the video as well as the audio, because audio alone misses visible injuries.</li>
+        <li>The case file for the prosecutor, drafted for the officer to review and approve before anything is sent.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">Fictional scenario and synthetic voices. Not legal advice. Not affiliated with Axon.</p>
+</section>
+
+<section aria-labelledby="h-dep">
+  <h2 id="h-dep">A deployment I run: Rounders Pub House, Chicago</h2>
+  <ul class="list">
+    <li><b>Launch night, on site.</b> I found the loyalty system quietly folds returning members into their old accounts, and a manager's test tap counted as a staff sign-up. That night I set the rule that only new members the point of sale system confirms can count.</li>
+    <li><b>Fixed on the floor.</b> The Facebook review button would not open the review sheet. I tested six versions on a phone in the bar and shipped the one that worked, with a neutral hint that does not steer the answer.</li>
+    <li><b>After go-live.</b> Weekly check-ins with the venue, spotting and fixing problems, and keeping staff using it. A scoring audit caught a name matching bug that would have cost a staff member a credit, fixed before any payout.</li>
+  </ul>
+</section>
+
+<details id="more">
+  <summary>More builds</summary>
+  <ul class="list">
+    <li><b>Checking AI agents.</b> In Shayke, an applied learning project I built with AI coding agents in my own time (it has no customers), the agents do the work and a separate program grades it, so they cannot grade their own homework. In the latest nightly test run, 20 Oct 2026, 19 of 19 scenarios passed on its hard checks. The quote check is public in <a href="https://github.com/hughrobertson19/shayke-public">shayke-public</a>.</li>
+    <li><b>Restaurant lead finder.</b> While selling software to restaurants, I built a lead pipeline in Python with the Google Places API and a language model that loaded restaurants and wrote up their pain points, replacing manual CRM entry. AI wrote much of the code; I designed it, directed it and ran it. <a href="https://github.com/hughrobertson19/swipeby-pipeline">Code on GitHub</a>.</li>
+  </ul>
+</details>
+
+</main>
+
+<footer>
+  <p><a href="mailto:hugh.p.robertson@gmail.com">hugh.p.robertson@gmail.com</a> &middot; <a href="/">aihugh.org</a></p>
+</footer>
+
+</div>
+</body>
+</html>
