@@ -18,6 +18,7 @@ How this repo stops an unattended run from shipping a guarded change, and what t
 8. [ ] **Dependabot.** Version updates are configured in `.github/dependabot.yml` (issue #39): npm in `tools/check-site`, checked weekly, at most 2 open pull requests, majors ignored (the nightly `npm outdated` still finds them and they become issues). Patch and minor updates merge under the normal rules. Alerts are on (Career-Business STATE, 24 Nov 2026) [VERIFY in repo settings], and security updates are a repo setting only Hugh changes; this box is ticked when Hugh confirms both.
 9. [x] **Lockfile for `tools/check-site`** (`tools/check-site/package-lock.json`, issue #16). CI installs with `npm ci`, so it gets the exact tree that was checked, down to every sub dependency, and fails if `package.json` asks for anything the lockfile does not pin.
 10. [ ] **This repo holds only public material** (milestone item 5). Private operations notes belong in a private repo [VERIFY with Hugh, decision due Mon 30 Nov].
+11. [ ] **Fork pull requests and the Mac runner** (decision 0018, issue #74). Once CI runs on Hugh's Mac, each job skips a pull request from a fork, so no outside code runs on the Mac. A skipped job shows as passing, so a fork's pull request gets no red guard result; Hugh is the only one who merges. In repo settings (Actions, General), set fork pull request approval to "Require approval for all external contributors" (the default only covers first time contributors). A setting only Hugh changes; ticked when he confirms.
 
 ## Limits
 

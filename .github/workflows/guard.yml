@@ -1,5 +1,9 @@
 # Fails a pull request that changes a guarded path, unless its title starts with "NEEDS HUGH:".
 # Guarded paths are the public page and the guard files themselves (issue #8).
+# Runs on Hugh's Mac (self-hosted runner, labels self-hosted, macOS, ARM64), not on GitHub-hosted
+# machines (issue #74, docs/decisions/0018-ci-on-mac-runner.md). This repo is public, so a pull request
+# from a fork is skipped rather than run on the Mac (SECURITY.md: a skipped job shows as passing).
+# No Homebrew tool is used; put Homebrew on the path if one is ever added.
 name: guard
 
 on:
@@ -11,14 +15,24 @@ permissions:
 
 jobs:
   guarded-paths:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, ARM64]
     timeout-minutes: 5
     steps:
+      - name: Tools on the runner
+        timeout-minutes: 1
+        run: |
+          if ! command -v git >/dev/null 2>&1; then
+            echo "::error::git is not installed on the runner. On the Mac: xcode-select --install"; exit 1
+          fi
+          git --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Check guarded paths
+        timeout-minutes: 1
         env:
           TITLE: ${{ github.event.pull_request.title }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

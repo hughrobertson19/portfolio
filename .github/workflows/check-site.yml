@@ -1,4 +1,8 @@
 # Runs the one command site check (tools/check-site) on every pull request and on pushes to main.
+# Runs on Hugh's Mac (self-hosted runner, labels self-hosted, macOS, ARM64), not on GitHub-hosted
+# machines (issue #74, docs/decisions/0018-ci-on-mac-runner.md). This repo is public, so a pull request
+# from a fork is skipped rather than run on the Mac. Stock macOS has no GNU `timeout`, so every limit
+# is a `timeout-minutes`. No Homebrew tool is used; put Homebrew on the path if one is ever added.
 name: check-site
 
 on:
@@ -11,25 +15,41 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, ARM64]
     timeout-minutes: 15
     steps:
+      - name: Tools on the runner
+        timeout-minutes: 1
+        run: |
+          if ! command -v git >/dev/null 2>&1; then
+            echo "::error::git is not installed on the runner. On the Mac: xcode-select --install"; exit 1
+          fi
+          git --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        timeout-minutes: 3
         with:
           node-version: 22
+      # Browsers go to the Mac's own cache (~/Library/Caches/ms-playwright) and are reused.
+      # No system packages: --with-deps is for apt on Linux.
       - name: Install
         working-directory: tools/check-site
+        timeout-minutes: 6
         run: |
           npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Site check
         working-directory: tools/check-site
+        timeout-minutes: 5
         run: npm run check
       - name: Unit tests
         working-directory: tools/check-site
+        timeout-minutes: 5
         run: npm test
       - name: Guard hook tests
+        timeout-minutes: 2
         run: node --test .claude/hooks/block-risky.test.mjs
