@@ -138,7 +138,9 @@ test("copy rules: no dashes, no banned phrases, no numbers claimed for reviews",
   const text = html().replace(/<style[\s\S]*?<\/style>/, "").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(text, /[–—]/, "en or em dash");
   assert.doesNotMatch(text, /customer success|guilty pleas?|Draft One|\bCPD\b|Founder|SwipeBy/i);
-  assert.doesNotMatch(text, /\b\d+(\.\d)? (to|->) \d+(\.\d)?\b/, "a before and after figure");
+  // Hugh 7 Dec: review numbers only as one line with a count read and dated the same day (read 8 Dec 2026).
+  const undated = text.replace(/Since launch on [\s\S]*?\(read \d{1,2} \w+ \d{4}\)\./, "");
+  assert.doesNotMatch(undated, /\b\d+(\.\d)? (to|->) \d+(\.\d)?\b/, "a before and after figure without a read date");
   assert.doesNotMatch(text, /\b(reward(ed|s)? for (a )?reviews?|paid for reviews?|only happy|filter(ed)? reviews?)\b/i, "review incentive or gating wording");
   assert.match(text, /reminders, never claims/i, "evidence prompts must be framed as reminders");
   assert.match(text, /Not affiliated with Axon/);
