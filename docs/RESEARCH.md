@@ -2,6 +2,17 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-07: Is a self-hosted runner on Hugh's Mac safe and worth it for this public repo?
+
+Question (issue #74, Hugh's 7 Dec ruling to move every repo's CI to his Mac). Four sources read by a research subagent.
+
+- GitHub: "We recommend that you only use self-hosted runners with private repositories", because a fork of a public repo can run code on the runner by opening a pull request. [Certain] https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners
+- Fork pull request approval has three settings; the default needs approval only for first time contributors, so anyone with one merged change runs without approval. "Require approval for all external contributors" is the strict one. [Certain] https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+- A job level `if:` is checked before a job is given to a runner, so a skipped fork job never reaches the Mac; a skipped check counts as passing for branch protection. [Likely] (no doc page states either outright)
+- Standard GitHub-hosted runners stay free for public repos; this repo's checks ran on GitHub on 7 Dec. The announced per minute charge for self-hosted runners was postponed with no new date. [Certain] https://docs.github.com/en/billing/concepts/product-billing/github-actions and https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/
+
+So: built as PR #81 with a fork guard on every job, and the pick for Hugh is to keep it as the fallback for this repo. PLAYBOOK gains an Access note (with PR #81) and SECURITY item 11; no other PLAYBOOK change from research.
+
 ## 2026-12-06: How should unlisted per company pages stay out of search and still help?
 
 Question (decision 0016, issue #58, not yet approved): how should `for/<company>/` pages be kept out of search and away from other companies, and what makes one help a recruiter? Five sources read by a research subagent.

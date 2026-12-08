@@ -4,6 +4,7 @@ aihugh.org: Hugh Robertson's one page portfolio, the page employers open to chec
 
 ## Read first, in this order
 
+- [docs/CORRECTIONS.md](docs/CORRECTIONS.md): every correction Hugh has made. Read it before planning or reviewing; never repeat one.
 - [docs/VISION.md](docs/VISION.md): where the site is going and what it must never do. Check any change against it.
 - [docs/ROADMAP.md](docs/ROADMAP.md): the current milestone and backlog. Build only what it and [0012](docs/decisions/0012-what-the-fleet-builds.md) allow.
 - [docs/STATE.md](docs/STATE.md): what is true now, newest first. Start from the top entry; add a new top entry at the end of every run.

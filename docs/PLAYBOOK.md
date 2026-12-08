@@ -11,7 +11,7 @@ How agents work in this repo. Short, and changed only when a finding is clear (s
 
 ## Every night
 
-1. Read VISION, STATE (newest first), this file and RESEARCH.
+1. Read CORRECTIONS first ([0017](decisions/0017-corrections-golden-set-shadow-run.md)), then VISION, STATE (newest first), this file and RESEARCH. A plan that repeats a logged correction fails the plan gate. When Hugh corrects a build, copy or plan, add a line to CORRECTIONS.md the same day.
 2. Fold open `docs-update` issues into the right doc, then close each with a one line comment.
 3. Run the site check (see README), then `npm test` in `tools/check-site` (the quoted check count still matches the tool, issue #46), and fix anything they find: HTML errors, axe accessibility violations at 390 and 1280 px in light and dark, broken links, Lighthouse below 90. axe tests WCAG 2.2 Target Size but not Focus Not Obscured (RESEARCH.md 29 Nov), so a change that adds a sticky or fixed element, a form, drag, or a sign in also gets a hand check against 2.4.11, 2.5.7, 3.3.7 and 3.3.8, including a keyboard pass at 390 and 1280: Tab through every item and confirm each is in view, uncovered and outlined.
 4. Secret check: search the tree and new commits for keys and tokens. If one is found, stop, push nothing, open "SECURITY: secret found" with the file path only.
@@ -20,6 +20,10 @@ How agents work in this repo. Short, and changed only when a finding is clear (s
    - **Plan gate** ([0013](decisions/0013-plan-gate-run-by-claude.md)): before code, post the plan as a comment on the issue (files to change, approach, tests written before code, risks). A fresh Sonnet reviewer that did not write it answers PASS or FAIL against the issue's criteria, VISION, ROADMAP, decisions, SECURITY and the guards. At most two revisions. PASS means build. Hugh is asked only when the plan touches a guard or still fails after two revisions: label `needs-hugh` with one question, recommended answer first, and move on.
 6. A fresh reviewer (one that did not write the code) answers PASS or FAIL against the criteria, the checks and the guards. Every go-live pull request carries a "Hand test (2 minutes, phone)" list: up to 5 numbered steps, each saying what Hugh taps and what he should see, plus the preview link.
 7. Write the run's own report to docs/STATE.md (newest entry first) and the Done log, so Hugh never pastes a summary back.
+
+## Golden set (decision 0017)
+
+A small frozen set of cases this site must get right, each with its expected result, run on a copy before any change reaches Hugh as a NEEDS HUGH pull request, with the output attached. Until Hugh confirms the first cases (the planner proposes them, one question, pick first), the site check's nine lines and `npm test` stand in. Proposed first cases [VERIFY with Hugh]: every claim on a page matches the approved claims list; the nine site check lines pass; a copy of the page with a broken tag fails.
 
 ## What merges and what waits for Hugh
 
