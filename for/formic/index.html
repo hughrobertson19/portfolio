@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Funding Radar | Hugh Robertson</title>
+<meta name="description" content="Funding Radar finds companies from a signal, scores fit and writes research briefs where code checks every quote against its source.">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D141B" media="(prefers-color-scheme: dark)">
+<style>
+/* Unlisted page for one application (Formic, decision 0016). Tokens copied from the Axon page. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#101C28; --muted:#4A5B6B; --line:#CBD5DE;
+  --accent:#0A5EA8; --warn:#A8470B; --warn-soft:#FBEBDD; --pass:#1E7A4F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D141B; --surface:#151F29; --ink:#E6EDF3; --muted:#9AAAB8; --line:#2A3947;
+    --accent:#5DB0F0; --warn:#F0A060; --warn-soft:#2D1F14; --pass:#5FCB93; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);padding-inline:20px}
+.wrap,main{display:flex;flex-direction:column;gap:40px}
+.wrap{max-width:760px;margin-inline:auto;padding-block:20px 56px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6.2vw,2.9rem);line-height:1.1}
+h2{font-size:1.45rem;line-height:1.2}
+p{margin:0}
+header{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px}
+.lead{display:flex;flex-direction:column;gap:12px}
+.summary{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--accent);font-weight:650;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--surface)}
+b{font-weight:650}
+video{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.bn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bn>div{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bn ul,.list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.tag{font:700 .78rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#built{border:2px solid var(--pass)}
+#built .tag{color:var(--pass)}
+#next{border:2px dashed var(--warn);background:var(--warn-soft)}
+#next .tag{color:var(--warn)}
+.fine{font-size:.88rem;color:var(--muted)}
+details summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:20px;font-size:.95rem}
+@media (max-width:720px){.bn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>Hugh Robertson</header>
+
+<main>
+
+<section aria-labelledby="h-fr">
+  <div class="lead">
+    <p class="eyebrow">GTM build</p>
+    <h1 id="h-fr">Funding Radar: find the right companies, and prove every fact.</h1>
+    <p class="summary" id="summary">Funding Radar finds companies from a signal, scores how well they fit and writes a research brief on each one. Code checks every quote word for word against the page it came from, so nothing in a brief is made up.</p>
+  </div>
+  <div class="cta">
+    <a class="btn primary" id="fr-watch" href="https://www.loom.com/share/2a9a075b5971417f958f457c73043d3d">Watch the 2 minute walkthrough</a>
+    <a class="btn" id="fr-formic" href="#h-formic">See it on Formic's market</a>
+  </div>
+  <p><b>Why me.</b> At SwipeBy AI I ran the whole funnel myself: I sourced, sold, onboarded and supported every restaurant account, signed 12 multi-unit deals in my first three months, and built the lead pipeline my team used.</p>
+  <div class="bn">
+    <div id="built">
+      <p class="tag">Built</p>
+      <ul>
+        <li>A daily pipeline that pulls new raises from SEC Form D filings, news and Y Combinator, removes duplicates and scores each company for fit</li>
+        <li>One command writes a one page research brief: what they do, who to talk to, open roles and recent signals</li>
+        <li>Every fact comes with its source and exact quote, and code checks each quote word for word. Anything it cannot prove is marked as a guess</li>
+        <li>Daily spend caps, a regression test set for the scoring rules, and drafts only: nothing is ever sent</li>
+      </ul>
+    </div>
+    <div id="next">
+      <p class="tag">Next, not built yet</p>
+      <ul>
+        <li>For Formic: swap the signal from funding to labor pressure, such as plants hiring line workers or adding shifts</li>
+        <li>Load accounts straight from an Apollo saved search</li>
+        <li>A first message on each account that a rep approves before anything goes out</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-formic">
+  <h2 id="h-formic">Pointed at Formic's market</h2>
+  <ul class="list">
+    <li><b>The list.</b> In Apollo I searched for co-packers and packaging plants with 51 to 1,000 staff in Illinois, Wisconsin, Indiana, Ohio and Michigan. The first pass pulled in robot makers and national brands, so I narrowed it to 24 accounts.</li>
+    <li><b>One brief.</b> I ran the research on Champion Packaging in Woodridge, a few miles from Bolingbrook: 30 seconds and under five cents, 10 facts verified and zero guesses.</li>
+    <li><b>Honest gaps.</b> It found no signals from the last 90 days and said so, instead of inventing one.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-dep">
+  <h2 id="h-dep">A deployment I run: Rounders Pub House, Chicago</h2>
+  <ul class="list">
+    <li><b>Results.</b> Same Again Club puts a QR card in each staff member's hand, so a guest can leave a review, send private feedback or join the loyalty program. Since launch on 12 November, Google reviews grew from 45 to 96 and the rating from 4.5 to 4.8. 29 loyalty sign-ups from 30 November to 7 December.</li>
+    <li><b>Marketing in Toast.</b> With the owner's sign-off I switched on and rewrote four guest email automations for the five-venue group (welcome, win back after 30 days, repeat guests and the loyalty invite), launched a $5 sign-up offer across all five venues, and fixed the loyalty branding and description.</li>
+    <li><b>Numbers that count.</b> Staff compete on a live leaderboard where only sign-ups confirmed in Toast count toward prizes. Nobody is ever rewarded for a review.</li>
+  </ul>
+</section>
+
+<details id="more">
+  <summary>More builds</summary>
+  <ul class="list">
+    <li><b>Restaurant lead finder.</b> At SwipeBy AI I built a lead pipeline in Python with the Google Places API and a language model that loaded restaurants into the CRM with their likely pain points, replacing manual entry for the team.</li>
+    <li><b>Close-Out.</b> One police call fills the incident report, the risk screen and the evidence log, and every answer shows the transcript line behind it. <a href="/close-out/">Try the demo</a>.</li>
+    <li><b>Checking AI agents.</b> In Shayke, a learning project with no customers, the agents do the work and a separate program grades it, so they cannot grade their own homework.</li>
+  </ul>
+</details>
+
+</main>
+
+<footer>
+  <p class="fine">Company facts come from public pages. Not affiliated with Formic.</p>
+  <p><a href="mailto:hugh.p.robertson@gmail.com">hugh.p.robertson@gmail.com</a> &middot; <a href="/">aihugh.org</a></p>
+</footer>
+
+</div>
+</body>
+</html>
