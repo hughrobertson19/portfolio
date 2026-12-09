@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230A5EA8%27/%3E%3Cpath d=%27M16 5v22%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-dasharray=%274 3%27/%3E%3C/svg%3E">
 <link rel="canonical" href="https://aihugh.org/">
-<meta name="description" content="Hugh Robertson. Sold and onboarded every SwipeBy customer, now builds and tests AI systems. Looking for solutions engineer and deployment roles in Chicago or remote.">
+<meta name="description" content="Hugh Robertson. Sold and onboarded every SwipeBy customer, now builds and tests AI systems. Looking for forward deployed engineer, solutions engineer and deployment roles in Chicago or remote.">
 <style>
 /* Layout: one column, 760px measure. Boldness lives in the wall diagram; everything else stays quiet. */
 :root{
@@ -49,7 +49,8 @@ h2{font-size:1.55rem;line-height:1.2}
 p{margin:0}
 .eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .top{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
-.top b{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.2}
+.top .name{font-size:1.25rem;line-height:1.2;letter-spacing:0}
+h2.big{font-size:clamp(2rem,6.2vw,2.9rem);line-height:1.1}
 .top .pitch{color:var(--ink);max-width:62ch}
 .top .seek{color:var(--muted);max-width:62ch}
 .hero{display:flex;flex-direction:column;gap:16px}
@@ -162,17 +163,27 @@ footer{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--lin
 <div class="wrap">
 
 <header class="top">
-  <b>Hugh Robertson</b>
+  <h1 class="name">Hugh Robertson</h1>
   <p class="pitch">I sold and onboarded every SwipeBy customer myself. Now I build AI systems and the tests that check them.</p>
-  <p class="seek">Looking for solutions engineer, customer engineer, deployment strategist, go-to-market engineer, and applied AI engineer roles in Chicago or remote.</p>
+  <p class="seek">Looking for forward deployed engineer, solutions engineer, customer engineer, deployment strategist, go-to-market engineer, and applied AI engineer roles in Chicago or remote.</p>
 </header>
 
 <main>
 
+<section class="cs" id="pilot" aria-labelledby="h-pilot">
+  <div class="lead">
+    <p class="eyebrow">Pilot</p>
+    <h2 id="h-pilot" class="big">Reviews and loyalty for Rounders Pub House, Chicago.</h2>
+    <p class="summary">Built and launched a QR review and loyalty system for Rounders Pub House, a Chicago sports bar. Since launch on 12 November 2026, Google reviews grew from 45 to 96 and the rating from 4.5 to 4.8 (read 8 December 2026).</p>
+  </div>
+  <p class="why"><b>My role.</b> Founder and Forward Deployed Engineer, Workwalk AI.</p>
+  <p class="fine">The loyalty reward never depends on leaving a review.</p>
+</section>
+
 <section class="cs" id="close-out" aria-labelledby="h-co">
   <div class="lead plain">
     <p class="eyebrow">Latest build</p>
-    <h1 id="h-co">Close-Out: one call fills every form.</h1>
+    <h2 id="h-co" class="big">Close-Out: one call fills every form.</h2>
     <p class="summary">After a family violence call, an officer types the same facts into form after form. Close-Out takes the call's transcript and fills the incident report, the risk screen and the evidence log at once, and shows the line each answer came from.</p>
   </div>
   <div class="cta plain">

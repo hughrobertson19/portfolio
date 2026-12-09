@@ -32,21 +32,24 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-test("phone: headline, summary and both buttons show without scrolling", async () => {
+// Issue #60 (Hugh, 4 Dec 2026) puts the bar pilot above Close-Out, so Close-Out's headline and
+// buttons are no longer above the phone fold; they must still be there and come into view on scroll.
+test("phone: headline, summary and both buttons are present and scroll into view", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(`${base}/`);
-  for (const sel of ["#close-out h1", "#close-out .summary", "#co-demo", "#co-watch"]) {
-    const box = await page.locator(sel).boundingBox();
-    assert.ok(box, `${sel} is missing`);
-    assert.ok(box.y >= 0 && box.y + box.height <= 844, `${sel} ends at ${Math.round(box.y + box.height)}px, below the 844px fold`);
+  for (const sel of ["#close-out h2", "#close-out .summary", "#co-demo", "#co-watch"]) {
+    const el = page.locator(sel);
+    assert.equal(await el.count(), 1, `${sel} is missing`);
+    await el.scrollIntoViewIfNeeded();
+    assert.ok(await el.isVisible(), `${sel} is not visible after scrolling`);
   }
   await page.close();
 });
 
-test("the case study comes first in <main>", () => {
+test("the case study comes second in <main>, after the pilot (issue #60)", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
   const main = html.slice(html.indexOf("<main>"));
-  assert.match(main, /^<main>\s*<section[^>]*id="close-out"/);
+  assert.match(main, /^<main>\s*<section[^>]*id="pilot"[\s\S]*?<\/section>\s*<section[^>]*id="close-out"/);
 });
 
 test("sections 1 to 4 use plain words (no pipeline, eval, extraction, LLM)", async () => {
