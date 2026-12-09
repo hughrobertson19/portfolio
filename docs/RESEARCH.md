@@ -2,6 +2,14 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-08: How should a live client result be shown so it stays credible, and do review rules limit citing it?
+
+- [Certain] Google's partner marketing guidance asks for an "as of" date beside any overall rating or review count shown off Google, and for wording such as "on Google"; reviewers own their review text, so quoting a review needs consent, while a count and an average are not review text. https://partnermarketinghub.withgoogle.com/brands/google/use-cases/customer-reviews/
+- [Certain] The FTC's 2024 rule (16 CFR Part 465) bans fake or misrepresented reviews, bought sentiment, undisclosed insider reviews and review suppression; it does not limit citing genuine totals. https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials and https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials
+- [Likely] A vendor citing a client's totals risks only a misleading impression; showing the base (45), the window (since launch) and the overall rating, not picked reviews, is the honest framing. Part 255 text was not read this run.
+- [Guessing] No source gives a refresh cadence; monthly, or before each application goes out, is a judgement call. A read date months old starts to look neglected.
+- Applied: PLAYBOOK copy rules gain one line (base, window, read date). The page's wording ("Google reviews grew ...") versus Google's suggested "on Google" is a copy question for Hugh, raised on PR #86 with a pick of leave as is.
+
 ## 2026-12-07: Is a self-hosted runner on Hugh's Mac safe and worth it for this public repo?
 
 Question (issue #74, Hugh's 7 Dec ruling to move every repo's CI to his Mac). Four sources read by a research subagent.
