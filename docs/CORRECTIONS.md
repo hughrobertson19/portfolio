@@ -6,4 +6,4 @@ Format: date; what the agent produced; what Hugh changed it to; the rule to carr
 
 ## Log
 
-None logged yet (file started 7 Dec 2026).
+- 8 Dec 2026; home page pilot copy said the venue was not named and gave counts "during the first three weeks"; Hugh had the venue named (owner OK) and one figure line with the launch date and a "read" date, matching the per-application page; rule: a live result on any page carries its launch date and read date, and the same figures appear the same way on every page.

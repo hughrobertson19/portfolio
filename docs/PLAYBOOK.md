@@ -39,6 +39,7 @@ A small frozen set of cases this site must get right, each with its expected res
 - **Project write up format** (24 Nov 2026, RESEARCH.md; "How it was tested" added 28 Nov): Problem; For whom; What was built; One decision and its trade off; How it was tested (an eval, a baseline or a pilot check, only if on record); Result on record, or the plain status if there is none; Exhibit (a public link, or a screenshot or walkthrough Hugh approves). Lead with who it was for and what changed for them. Keep each one short.
 - Public text: US English, no em or en dashes, no hyphens as punctuation.
 - A review or rating result never says or implies that reviews were rewarded or filtered (Google bans incentivised reviews and review gating), and keeps its time window and number of venues beside the figure (RESEARCH.md 4 Dec).
+- A live client figure shows its base, its window and the day it was read, for example "Since launch on 12 November 2026 ... (read 8 December 2026)" (Google asks for an "as of" date beside any rating or review count; RESEARCH.md 8 Dec).
 
 ## Access notes
 
