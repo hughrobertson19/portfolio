@@ -59,10 +59,14 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 20. **Run CI on the Mac runner.** MAINTAIN. Same change as in the other repos; touches `.github/`, so R1. Status: approved tonight ([#74](https://github.com/hughrobertson19/portfolio/issues/74)).
 21. **Corrections file, golden set and shadow run.** MAINTAIN. Hugh's 7 Dec ruling, [decision 0017](decisions/0017-corrections-golden-set-shadow-run.md); the docs-update issue is [#78](https://github.com/hughrobertson19/portfolio/issues/78).
 
-## Planner notes (7 Dec 2026)
 
-- Milestone "Current roles and recent projects live" is confirmed (#9); its 4 Dec target has passed. Merged on 7 Dec by Hugh: the site check running `npm test` (#70) and Dependabot for the site check (#42). Still waiting on Hugh [VERIFY the current open list on GitHub]: #64 (home page), #76 (unlisted page), #30 (repo files off the site). Hugh decides whether the date moves; when his decisions land, the planner proposes the next milestone. No milestone question is raised tonight (the four-question cap is full across the repos).
-- Planner pull request #67 (5 Dec) replaced this file with the wrong content and was never merged; it stays open for Hugh to close. This run changes only the lines named above and was checked line by line.
-- Approved tonight: #74 only (guarded, `.github/`). Queue hygiene: removed `approved-tonight` from #75 (built as PR #76) and #16 (built as PR #33). Pile-up: two go-live pull requests wait (#76, #64), so the rule does not bind, but per-application pages (#58) are not approved tonight: they are public wording about Hugh and Hugh's hand tests are the bottleneck.
-- Usage check not readable (3 Dec 22:05), so the low-usage rule is not applied.
-- Access: Composio GitHub tools for writes; a read-only clone for reading.
+## Planner notes (9 Dec 2026)
+
+- Milestone "Current roles and recent projects live" is confirmed (#9); its 4 Dec target has passed and Hugh decides whether the date moves. Waiting on Hugh: PR #86 (home page leads with the bar pilot and Close-Out, go live) and PR #30 (keep repo files off the site).
+- Approved tonight (1): #20, the one guarded item (R1), as the 8 Dec STATE asked: rebuild PR #30 onto current main, no duplicate pull request.
+- Queue hygiene: removed `approved-tonight` from #60 (built as open PR #86). #16 (lockfile, merged as PR #33) and #39 (Dependabot, merged as PR #42) are built; their `planned` labels are stale and Hugh can close them.
+- #15 (the "agent fleet is paused" line, public wording) stays planned as a second guarded item; `index.html` line 296 still carries the old wording at main bc06198.
+- #58 (per-application pages) is not approved tonight: public wording about Hugh, and Hugh's hand tests are the bottleneck. The unlisted pages for Axon and Formic exist under `for/`.
+- Pile-up: two go-live pull requests wait, so the rule does not bind.
+- Usage: not readable by any job; low-usage rule not applied.
+- Access: read-only clone worked (this repo is public); writes through Composio GitHub tools.
