@@ -2,6 +2,15 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-09: How do you keep repo files off a Cloudflare Pages site deployed from the repo root?
+
+- [Certain] Redirects in `_redirects` "are always followed, regardless of whether or not an asset matches the incoming request", so a rule hides a real file at that path. The first matching rule wins; a splat matches greedily. Limits are 2,000 static and 100 dynamic rules, 1,000 characters each, far above this site's needs. https://developers.cloudflare.com/pages/configuration/redirects/
+- [Certain] `_redirects` and `_headers` "will not itself be served as a static asset" (matches tonight's live check: both return the home page). https://developers.cloudflare.com/pages/configuration/redirects/ and https://developers.cloudflare.com/pages/configuration/headers/
+- [Certain] `.assetsignore` exists only for Workers static assets; the Pages build configuration page names no ignore file. https://developers.cloudflare.com/workers/static-assets/binding and https://developers.cloudflare.com/pages/configuration/build-configuration/
+- [Likely] So on Pages the lasting fix is a build output folder (`site/`) holding only public files, as noted on 27 Nov; one independent post describes the same workaround. https://jmasson-net.pages.dev/posts/2025-12-excluding-files-from-cloudflare-pages
+- [Certain, this run] Dot paths are served: before PR #89, `/.gitignore`, `/.github/...` and `/.claude/...` returned 200 raw files on aihugh.org.
+- Applied: PR #89 treats `_redirects` and `_headers` as site files and relies on redirect precedence. No PLAYBOOK change; the `site/` folder stays Hugh's call.
+
 ## 2026-12-08: How should a live client result be shown so it stays credible, and do review rules limit citing it?
 
 - [Certain] Google's partner marketing guidance asks for an "as of" date beside any overall rating or review count shown off Google, and for wording such as "on Google"; reviewers own their review text, so quoting a review needs consent, while a count and an average are not review text. https://partnermarketinghub.withgoogle.com/brands/google/use-cases/customer-reviews/
