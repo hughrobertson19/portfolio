@@ -23,7 +23,11 @@
       "Read(./**/.env)",
       "Read(./**/.env.*)",
       "Read(/**/.env)",
-      "Read(/**/.env.*)"
+      "Read(/**/.env.*)",
+      "Read(./secrets/**)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)"
     ]
   },
   "hooks": {
@@ -35,6 +39,17 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-risky.mjs\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-tests.mjs\"",
+            "timeout": 300
           }
         ]
       }
