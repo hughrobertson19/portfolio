@@ -7,7 +7,7 @@ Hugh Robertson's portfolio page: what he has built, how he tests AI systems, and
 - `index.html` is the whole site: one page, inline CSS and a few lines of JS for the two interactive diagrams. No build step, no framework, no trackers.
 - `og.png` is the link preview image (1200 x 630).
 - Cloudflare Pages deploys `main` to aihugh.org on every push. Other branches get a preview link from the "Cloudflare Pages" check on the commit.
-- `_redirects` keeps repo files (`docs/`, `tools/`, this README) off the live site.
+- `_redirects` keeps repo files (`docs/`, `tools/`, this README, `CLAUDE.md`, `.gitignore`, `.github/`, `.claude/`) off the live site.
 - `tools/check-site/` is the one command site check (below).
 
 ## Checks
@@ -25,9 +25,10 @@ It checks the page in this repo, never the live site, and prints one PASS or FAI
 
 1. HTML: html-validate 11 (upgraded from 9 on 26 Nov 2026, issue #12, to clear three moderate `npm audit` findings in its glob and minimatch dependencies; needs Node 22.22 or later on the 22 line, or 24.8 or later), recommended rules, with `no-redundant-role` off (`role="list"` on the styled list is deliberate, because Safari drops list semantics when `list-style` is none).
 2. Size: `index.html` under 40 KB, `og.png` under 100 KB and 1200 x 630.
-3. Accessibility: axe-core (WCAG 2.2 AA and best practice) at 390 and 1280 px, light and dark, plus no horizontal scroll and no console errors.
-4. Interaction: every diagram button updates its pressed state and the detail panel, and colour contrast holds in every state.
-5. Links: every in-page anchor and `aria-controls` target exists; external links are listed, and fetched with `--online`.
+3. Repo files: every tracked file outside the site is caught by a `_redirects` rule, so a new repo file cannot show up on aihugh.org unseen (issue #20). The site is `index.html`, `og.png`, the Pages config files `_redirects` and `_headers`, and page files (HTML, CSS, JS, JSON, images, audio, video) under `for/` and `close-out/`; anything else, including a new top-level file or a stray note inside those folders, fails. A new page folder must be added to `repo-files.mjs`. The check now prints 10 lines.
+4. Accessibility: axe-core (WCAG 2.2 AA and best practice) at 390 and 1280 px, light and dark, plus no horizontal scroll and no console errors.
+5. Interaction: every diagram button updates its pressed state and the detail panel, and colour contrast holds in every state.
+6. Links: every in-page anchor and `aria-controls` target exists; external links are listed, and fetched with `--online`.
 
 It exits 0 only when every check passes. Set `SITE_DIR` to check another copy of the page.
 
