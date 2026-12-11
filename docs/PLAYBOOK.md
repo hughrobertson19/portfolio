@@ -23,7 +23,7 @@ How agents work in this repo. Short, and changed only when a finding is clear (s
 
 ## Golden set (decision 0017)
 
-A small frozen set of cases this site must get right, each with its expected result, run on a copy before any change reaches Hugh as a NEEDS HUGH pull request, with the output attached. Until Hugh confirms the first cases (the planner proposes them, one question, pick first), the site check's nine lines and `npm test` stand in. Proposed first cases [VERIFY with Hugh]: every claim on a page matches the approved claims list; the nine site check lines pass; a copy of the page with a broken tag fails.
+A small frozen set of cases this site must get right, each with its expected result, run on a copy before any change reaches Hugh as a NEEDS HUGH pull request, with the output attached. Until Hugh confirms the first cases (the planner proposes them, one question, pick first), the site check's ten lines and `npm test` stand in. Proposed first cases [VERIFY with Hugh]: every claim on a page matches the approved claims list; the ten site check lines pass; a copy of the page with a broken tag fails.
 
 ## What merges and what waits for Hugh
 
@@ -50,3 +50,5 @@ A small frozen set of cases this site must get right, each with its expected res
 - `npm test` needs the same `PLAYWRIGHT_BROWSERS_PATH` as the site check: without it, 24 of 33 tests fail for a missing browser, not a broken page (10 Dec).
 - Screenshots for a NEEDS HUGH pull request go on a separate branch `fleet/<date>-<slug>-screens`, linked from the pull request body by raw URL, so the pull request diff stays clean.
 - axe can report a false contrast failure if it runs during a 0.15 s colour transition; wait 600 ms after a click before checking.
+- The GitHub connector's gateway refused one upload outright (HTTP 403 "blocked by a firewall or security service", 11 Dec): a test file whose text held inline shell one-liners of the `node -e "require(...)..."` kind [Likely the cause; the same file passed once the stand-in was written as a small `.mjs` file]. Do not re-encode a refused file to get it through; write fixtures as plain files instead.
+- A scheduled run's shell cannot push or call the GitHub API for a repo that is not attached to the task (11 Dec: `git push` and `gh api` both returned 403 "not in this session's authorized repository set"). Clone read only, write through the connector, and compare blob and tree SHAs with the tested local copy.
