@@ -2,7 +2,7 @@
 
 What is true now. Newest entry first. Every claim traces to code, a check run tonight, GitHub, or the Career-Business STATE; otherwise it says [VERIFY].
 
-## 2026-12-11 (fleet portfolio, afternoon wave, Fri 1:06pm to about 2:10pm Chicago)
+## 2026-12-11 (fleet portfolio, afternoon wave, Fri 1:06pm to about 1:50pm Chicago)
 
 - **Why this run.** An extra build round Hugh approved on 11 Dec, on top of tonight's wave. Builds only: no merge to `main` (a merge deploys, and the deploy window is 11:00pm to 6:00am, decision 0010), no deploys, nothing sent to anyone. Everything below waits as an open pull request. **For tonight's run:** merge the report pull request that carries this entry first, then PR #96, both inside the window and only if their checks are still green; PR #97 is guarded and is never merged by a fleet. PR #97 is 11 Dec's one guarded item (R1).
 - **Route.** Composio. No checkout existed; plain `git clone` worked read only. `gh api` returned 403 "GitHub access to this repository is not enabled for this session. This is a run of a scheduled task, and a run cannot add repositories". `git push` returned 403 "access denied by the git proxy: hughrobertson19/portfolio is not in this session's authorized repository set". The repo attach tool was not offered ("No matching deferred tools found"). Every write went through the Composio GitHub connector, and each commit's blob SHAs and tree SHA matched the tested local copy (PR #96 3 of 3, PR #97 6 of 6, this report 6 of 6). Models: builds and maintenance by Claude Fable 5.2, the model this run was started on; plan gate, four code reviews and research by Sonnet subagents. No `hard` issue. Usage: no readable Usage check and no usage warning in the session, so the low usage rule is not applied.
