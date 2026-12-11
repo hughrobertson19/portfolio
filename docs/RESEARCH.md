@@ -2,6 +2,19 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-10: How should personal photos go on a fast static story page without leaking anything private?
+
+Asked for decision 0019 (home page becomes a story with one photo per part), before any photo is built in. Research by a Sonnet subagent, 4 sources read.
+
+- [Certain] Use `<picture>` with AVIF, then WebP, then a JPEG `<img>` fallback, and `srcset` with width descriptors plus a `sizes` hint. https://web.dev/learn/performance/image-performance and https://web.dev/articles/serve-responsive-images
+- [Likely] For a phone first column, about 400, 800 and 1200 px widths; roughly 25 to 60 KB per AVIF or WebP at 800 px. A rule of thumb across guides, not a spec.
+- [Certain] Set `width` and `height` to the photo's ratio (CSS `height: auto; max-width: 100%`) so nothing jumps as it loads; never lazy load the first, largest image and give it `fetchpriority="high"`; lazy load the rest. https://web.dev/learn/images/performance-issues
+- [Likely] Alt text says who is doing what and where, short, never "photo of"; `alt=""` only for decoration. W3C WAI images tutorial, https://www.w3.org/WAI/tutorials/images/ (not fetched this run).
+- [Certain] Phone photos carry EXIF metadata including GPS position, time and device. `exiftool -all= -overwrite_original` removes it and `exiftool -gps:all <file>` checks it. https://exiftool.org
+- [Certain] sharp strips all metadata by default unless told to keep it. https://sharp.pixelplumbing.com/api-output
+- [Certain] Cloudflare Polish (compression and metadata stripping) is not on the Free plan, and Cloudflare Images resizing is opt in, so Pages serves photos exactly as committed. https://developers.cloudflare.com/images/polish/
+- Applied: PLAYBOOK copy rules gain a Photos line (clear finding, and it guards Hugh's privacy before the first photo PR). Fits 0019's rule that no photo goes live until Hugh has seen it in a preview.
+
 ## 2026-12-09: How do you keep repo files off a Cloudflare Pages site deployed from the repo root?
 
 - [Certain] Redirects in `_redirects` "are always followed, regardless of whether or not an asset matches the incoming request", so a rule hides a real file at that path. The first matching rule wins; a splat matches greedily. Limits are 2,000 static and 100 dynamic rules, 1,000 characters each, far above this site's needs. https://developers.cloudflare.com/pages/configuration/redirects/
