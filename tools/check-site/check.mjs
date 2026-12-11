@@ -8,6 +8,7 @@ import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HtmlValidate } from "html-validate";
 import { chromium } from "playwright";
+import { checkRepoFiles } from "./repo-files.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,12 @@ function checkSize() {
   if (w !== 1200 || h !== 630) ok = false;
   parts.push(`og.png ${w} x ${h}`);
   record(ok, "size", parts.join(", "));
+}
+
+// 6. Repo files stay off the live site: every tracked file outside the site is caught by _redirects (repo-files.mjs)
+function checkRepo() {
+  const r = checkRepoFiles(root);
+  record(r.ok, "repo files", r.detail);
 }
 
 // A tiny static server for the repo root, so the page loads as it does on Cloudflare Pages.
@@ -166,6 +173,7 @@ const browser = await chromium.launch();
 try {
   await checkHtml();
   checkSize();
+  checkRepo();
   await checkPages(browser, url);
   await checkInteraction(browser, url);
   await checkLinks(browser, url);

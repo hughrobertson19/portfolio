@@ -17,7 +17,7 @@ How this repo stops an unattended run from shipping a guarded change, and what t
 7. [x] **Secret search every night** (PLAYBOOK, Every night, step 4). A find stops the run: no push, an issue titled "SECURITY: secret found" with the file path only.
 8. [ ] **Dependabot.** Version updates are configured in `.github/dependabot.yml` (issue #39): npm in `tools/check-site`, checked weekly, at most 2 open pull requests, majors ignored (the nightly `npm outdated` still finds them and they become issues). Patch and minor updates merge under the normal rules. Alerts are on (Career-Business STATE, 24 Nov 2026) [VERIFY in repo settings], and security updates are a repo setting only Hugh changes; this box is ticked when Hugh confirms both.
 9. [x] **Lockfile for `tools/check-site`** (`tools/check-site/package-lock.json`, issue #16). CI installs with `npm ci`, so it gets the exact tree that was checked, down to every sub dependency, and fails if `package.json` asks for anything the lockfile does not pin.
-10. [ ] **This repo holds only public material** (milestone item 5). Private operations notes belong in a private repo [VERIFY with Hugh, decision due Mon 30 Nov].
+10. [ ] **This repo holds only public material** (milestone item 5). Private operations notes belong in a private repo [VERIFY with Hugh, decision due Mon 30 Nov]. Since issue #20, `_redirects` also sends `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*` home, and the site check's "repo files" line fails if any tracked file outside the site has no `_redirects` rule.
 
 ## Data map (issue #88)
 
