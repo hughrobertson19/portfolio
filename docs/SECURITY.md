@@ -19,6 +19,10 @@ How this repo stops an unattended run from shipping a guarded change, and what t
 9. [x] **Lockfile for `tools/check-site`** (`tools/check-site/package-lock.json`, issue #16). CI installs with `npm ci`, so it gets the exact tree that was checked, down to every sub dependency, and fails if `package.json` asks for anything the lockfile does not pin.
 10. [ ] **This repo holds only public material** (milestone item 5). Private operations notes belong in a private repo [VERIFY with Hugh, decision due Mon 30 Nov].
 
+## Data map (issue #88)
+
+This repo is public and holds no personal data: no client data, guest data, staff names, contact details or private repo internals ([0007](decisions/0007-public-material-only.md), [0015](decisions/0015-public-docs-name-nobody.md)). The notes scan in `npm test` (`doc-privacy.mjs`) checks the notes for emails, phone numbers, LinkedIn profile links and named meetings. Photographs of people are supplied by Hugh from a private folder and are never committed before he has seen them in a preview ([0019](decisions/0019-home-is-the-story-builds-get-pages.md)). Personal data anywhere else (the Tasks sheet, the Career-Business STATE) never enters this repo, its logs or its issues.
+
 ## Limits
 
 - The hook and deny rules only apply to Claude Code sessions that load this repo's `.claude/settings.json`. Work done through other tools (for example a GitHub connector) is covered only by the workflows and branch protection.

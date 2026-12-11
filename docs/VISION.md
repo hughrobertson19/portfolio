@@ -4,14 +4,14 @@ Where aihugh.org is going. Keep this short; dated decisions live in STATE.md.
 
 ## Why it exists
 
-aihugh.org is the page employers open to check Hugh's work before or after an application. Landing a job is Hugh's number one priority (Hugh, 23 Nov 2026), so the site has to be fast, working, accessible and current before he applies anywhere. Target roles: forward deployed engineer, deployment strategist, applied AI engineer, solutions or customer engineer, implementation lead (issue #1).
+aihugh.org is the page employers open to check Hugh's work before or after an application. The home page builds a personal relationship; build pages prove the work ([0019](decisions/0019-home-is-the-story-builds-get-pages.md)). Hugh is going for entry and early career roles, so pages pitch what he built and can do in the first 90 days, not leadership claims ([0020](decisions/0020-entry-level-pitch.md)). Landing a job is Hugh's number one priority (Hugh, 23 Nov 2026), so the site has to be fast, working, accessible and current before he applies anywhere. Target roles: forward deployed engineer, deployment strategist, applied AI engineer, solutions or customer engineer, implementation lead (issue #1).
 
 ## What good looks like
 
 1. **True.** Every claim about Hugh traces to a source doc or code. A clear line between what he learned and what he built. No result that is not on record.
 2. **Current.** Finished builds from Hugh's other repos (the guest page pilot, Funding Radar, the Chicago Swans app) appear as short write ups: the problem, what was built, for whom, the result on record.
 3. **Shows how Hugh works.** His strength is designing the user experience and adding a game layer on top of what exists, for example the staff contest in the guest page pilot. The site shows this as a strength, backed only by built work on record (Hugh, 23 Nov 2026, issue #2).
-4. **Fast and accessible.** One static page, no framework, no third party scripts. Lighthouse 100 on mobile and desktop, no axe violations at phone and desktop widths in light and dark (baseline 24 Nov 2026).
+4. **Fast and accessible.** A home page plus one page per build ([0019](decisions/0019-home-is-the-story-builds-get-pages.md)); still static, no framework, no third party scripts, the same bar on every page. Lighthouse 100 on mobile and desktop, no axe violations at phone and desktop widths in light and dark (baseline 24 Nov 2026).
 5. **Links work.** Every link opens a public page.
 
 ## Never
@@ -32,5 +32,5 @@ aihugh.org is the page employers open to check Hugh's work before or after an ap
 ## Open questions
 
 - What do hiring managers for forward deployed and applied AI roles look for first on a portfolio page: shipped work with users, code, or write ups? (RESEARCH.md)
-- Should each project get its own page, or stay on one page? Research (25 Nov) is thin and mixed: a summary on top for skimmers, and separate pages once three or more projects are finished and documented. Hugh decides. [VERIFY with Hugh]
+- One page or a page per project: answered by Hugh on 10 Dec 2026, a home page plus a page per build ([0019](decisions/0019-home-is-the-story-builds-get-pages.md)). Open under it: how much text the home page carries, the opening line, contact links and which builds get pages first.
 - Can the pilot venue be named on the site? Answered by Hugh for the unlisted page in issue #75: yes, by its name, with no staff names and no review numbers unless read live and dated on build day. On 8 Dec Hugh said the home page may name it too, with the same one dated figure line (PR #86, waiting on his hand test).

@@ -26,7 +26,7 @@ Status on 29 Nov 2026 (Planner):
 
 ## Next milestones (need Hugh's yes)
 
-- An exhibit per project (a screenshot or short walkthrough Hugh approves), since the source repos are private (VISION.md). Needs Hugh's yes.
+- **(draft: needs Hugh's yes) Home story page and the first build page.** The home page becomes Hugh's story with one photograph per part; each build gets its own page with a flow diagram and a simplified demo ([0019](decisions/0019-home-is-the-story-builds-get-pages.md)). First build page: the bar pilot. Done when (draft): the home story page is live after Hugh's hand test; one build page is live in the new format; both pass the site check; every photo has been seen by Hugh in a preview. Replaces "an exhibit per project" and the one page or page per project question. Raised as a question for Hugh.
 - A watch on aihugh.org itself once the fleet's network can reach it. Needs Hugh's yes.
 
 ## Backlog
@@ -35,7 +35,7 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 
 1. **Full copy refresh (roles and three project write ups).** PRODUCT. The page employers open is a month out of date; milestone items 1 and 2. Status: built, PR #4, waiting for Hugh (issue #1).
 2. **Correct the agent fleet status line.** PRODUCT. A stale claim on the page undercuts every true one; milestone item 3. Status: built, PR #26, waiting for Hugh (issue #15).
-3. **Keep repo files off aihugh.org: redirect `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*`, with a check that every repo file is covered.** SECURITY (SECURITY.md item 10); milestone item 5. Touches `_redirects`, so R1. Status: built, PR #30, not merged (issue #20). The lasting alternative, a `site/` folder as the Cloudflare build output directory, is a Cloudflare setting and Hugh's call (RESEARCH.md 27 Nov). After a merge, decision 0009 needs "9 of 9" changed to 10 of 10.
+3. **Keep repo files off aihugh.org: redirect `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*`, with a check that every repo file is covered.** SECURITY (SECURITY.md item 10); milestone item 5. Touches `_redirects`, so R1. Status: built, PR #89 (the rebuild of PR #30, which is closed), not merged (issue #20); `approved-tonight` removed 10 Dec. The lasting alternative, a `site/` folder as the Cloudflare build output directory, is a Cloudflare setting and Hugh's call (RESEARCH.md 27 Nov). The PR updates the quoted count to 10 of 10.
 4. **Commit a lockfile for tools/check-site, install with npm ci.** SECURITY (SECURITY.md item 9). Status: built and merged, PR #33, 29 Nov (issue #16, open for Hugh to close; approved-tonight removed 7 Dec).
 5. **Branch protection on `main` requiring `guard` and `check-site`.** SECURITY (SECURITY.md item 1). Without it the two workflows report but cannot stop a merge. A repo setting only Hugh changes. Status: idea, waiting on Hugh.
 6. **LinkedIn, resume and a short call line in the PR #4 review.** PRODUCT. Recruiters look for a way to reach Hugh (RESEARCH.md 27 Nov). Public wording, so Hugh decides in the PR #4 review session. Status: idea (proposal #25).
@@ -51,7 +51,7 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 
 Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
 
-16. **Home page leads with the bar pilot and Close-Out, and lists forward deployed engineer.** PRODUCT. Hugh, 4 Dec. Public wording about Hugh, so an unmerged "NEEDS HUGH: go live" pull request with a preview and a 2 minute phone hand test (R1 and R2). Status: built, PR #64 "NEEDS HUGH: go live", unmerged and waiting on Hugh's hand test ([#60](https://github.com/hughrobertson19/portfolio/issues/60)).
+16. **Home page leads with the bar pilot and Close-Out, and lists forward deployed engineer.** PRODUCT. Hugh, 4 Dec. Public wording about Hugh, so an unmerged "NEEDS HUGH: go live" pull request with a preview and a 2 minute phone hand test (R1 and R2). Status: built, PR #86 (rebuild of PR #64), unmerged. **On hold 10 Dec: superseded by [0019](decisions/0019-home-is-the-story-builds-get-pages.md)** ([#60](https://github.com/hughrobertson19/portfolio/issues/60), [#91](https://github.com/hughrobertson19/portfolio/issues/91)).
 17. **Docs: remove names, employers and meeting dates from this public repo's docs, and add a check.** SECURITY. Decision 0007. Built and merged 5 Dec (PR #68; [#62](https://github.com/hughrobertson19/portfolio/issues/62); source [#61](https://github.com/hughrobertson19/portfolio/issues/61)).
 18. **Per-application pages: an unlisted `for/<company>/` page that leads with the build that fits that company.** PRODUCT. Hugh's 4 Dec ruling ([decision 0016](decisions/0016-per-application-pages.md)); contract on [#58](https://github.com/hughrobertson19/portfolio/issues/58); not approved tonight (visible, and the pile-up rule holds).
 
@@ -60,13 +60,19 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 21. **Corrections file, golden set and shadow run.** MAINTAIN. Hugh's 7 Dec ruling, [decision 0017](decisions/0017-corrections-golden-set-shadow-run.md); the docs-update issue is [#78](https://github.com/hughrobertson19/portfolio/issues/78).
 
 
-## Planner notes (9 Dec 2026)
+## Backlog, added 10 Dec 2026
 
-- Milestone "Current roles and recent projects live" is confirmed (#9); its 4 Dec target has passed and Hugh decides whether the date moves. Waiting on Hugh: PR #86 (home page leads with the bar pilot and Close-Out, go live) and PR #30 (keep repo files off the site).
-- Approved tonight (1): #20, the one guarded item (R1), as the 8 Dec STATE asked: rebuild PR #30 onto current main, no duplicate pull request.
-- Queue hygiene: removed `approved-tonight` from #60 (built as open PR #86). #16 (lockfile, merged as PR #33) and #39 (Dependabot, merged as PR #42) are built; their `planned` labels are stale and Hugh can close them.
-- #15 (the "agent fleet is paused" line, public wording) stays planned as a second guarded item; `index.html` line 296 still carries the old wording at main bc06198.
-- #58 (per-application pages) is not approved tonight: public wording about Hugh, and Hugh's hand tests are the bottleneck. The unlisted pages for Axon and Formic exist under `for/`.
-- Pile-up: two go-live pull requests wait, so the rule does not bind.
-- Usage: not readable by any job; low-usage rule not applied.
-- Access: read-only clone worked (this repo is public); writes through Composio GitHub tools.
+22. **Home story page (decision 0019).** PRODUCT. Public wording and photographs about Hugh, so R1 and R2, never merged by the fleet. Idea; not built until Hugh answers the open questions in 0019 and confirms the next milestone ([#91](https://github.com/hughrobertson19/portfolio/issues/91)).
+23. **A build page in the new format (flow diagram plus simplified demo), the bar pilot first.** PRODUCT. Idea; same gate as item 22.
+24. **Per-application pages pitch at entry level ([0020](decisions/0020-entry-level-pitch.md)).** PRODUCT. A forward deployed engineer page may come next once the level asked is checked; no page is approved to build ([#92](https://github.com/hughrobertson19/portfolio/issues/92)).
+25. **Fleet foolproofing ([#88](https://github.com/hughrobertson19/portfolio/issues/88)).** MAINTAIN. Docs part built by the Planner 10 Dec (LESSONS, TESTING, OPERATIONS, SECURITY data map, CLAUDE.md). Open: `.claude/settings.json` deny rules, a Stop hook, CI and a ruleset in one NEEDS HUGH pull request (guarded: `.claude/` and `.github/`, so not tonight's slot).
+
+## Planner notes (10 Dec 2026)
+
+- Milestone "Current roles and recent projects live" is confirmed (#9); its 4 Dec target has passed and Hugh decides whether the date moves. Item 5 waits on PR #89; the pilot first home page (PR #86) is on hold under decision 0019.
+- Hugh's 10 Dec rulings folded in from #91 and #92: decisions 0019 (home page is the story, one page per build) and 0020 (entry level pitch), docs/OPERATIONS.md, and the `docs/VISION.md` shape and open question. The next milestone above is a draft, so nothing for it is approved.
+- Approved tonight (1): #15, the one guarded item (R1): correct the stale "agent fleet is paused" line (milestone Done when line 3). Still true on main at ef8b63b, `index.html` line 296. Removed `approved-tonight` from #20 (built as open PR #89). No hard label.
+- Pile-up: two go-live pull requests wait (#86 on hold, #89), so the rule does not bind. #16 (lockfile) and #39 (Dependabot) are built and merged; their `planned` labels are stale and Hugh can close them.
+- Formic outbound sequence ([#85](https://github.com/hughrobertson19/portfolio/issues/85)) stays on hold; per-application pages ([#58](https://github.com/hughrobertson19/portfolio/issues/58)) are not approved (public wording, Hugh's hand tests are the bottleneck).
+- Usage: no readable Usage check (latest line 3 Dec says not readable), so the low usage rule is not applied.
+- Access: Composio GitHub tools for every write; `git clone` of this public repo works read only.

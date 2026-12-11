@@ -11,7 +11,9 @@ aihugh.org: Hugh Robertson's one page portfolio, the page employers open to chec
 - [docs/PLAYBOOK.md](docs/PLAYBOOK.md): how agents work here, night by night, and the copy rules for drafts.
 - [docs/RESEARCH.md](docs/RESEARCH.md): dated findings with sources. Add to it; change PLAYBOOK only when a finding is clear.
 - [docs/SECURITY.md](docs/SECURITY.md): guarded paths and the ranked hardening list.
-- [docs/decisions/](docs/decisions/): accepted decisions. They bind every agent; one rule per record.
+- [docs/decisions/](docs/decisions/): accepted decisions. They bind every agent; one rule per record. Site shape now: [0019](docs/decisions/0019-home-is-the-story-builds-get-pages.md) (home page is Hugh's story, one page per build) and [0020](docs/decisions/0020-entry-level-pitch.md) (entry level pitch).
+- [docs/LESSONS.md](docs/LESSONS.md) and [docs/TESTING.md](docs/TESTING.md): read both before planning. Lessons from failed hand tests; the exact test commands and what gates a merge.
+- [docs/OPERATIONS.md](docs/OPERATIONS.md): what runs without Hugh (Automated, Half, Manual). Add a row when you build a recurring job.
 
 ## Show the site check passing
 
