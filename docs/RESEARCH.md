@@ -2,6 +2,32 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-11 (night): Should Cloudflare's email obfuscation stay on for aihugh.org?
+
+Asked for issue #98 (the live page carries a script the checks never see). Research by a Sonnet subagent, 4 sources read; screen reader and CSP effects were not found in any source, so those lines are [Guessing].
+
+- [Certain] Email Address Obfuscation rewrites addresses in served HTML and injects a deferred `email-decode.min.js`; it skips non HTML responses, responses sent with `Cache-Control: no-transform`, and text inside `<script>`, `<noscript>`, `<textarea>` and `<head>`. https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/ and https://developers.cloudflare.com/changelog/post/2026-04-14-email-obfuscation-defer/
+- [Certain, this repo] It is a zone setting on the custom domain only: on 11 Dec the Cloudflare preview served `index.html` byte for byte while aihugh.org served 257 bytes more (STATE.md, 11 Dec afternoon entry). Tonight aihugh.org still returned 24,034 bytes.
+- [Likely] With JavaScript off, a visitor sees placeholder text in place of the address; a browser add-on exists only to decode it. https://addons.mozilla.org/en-US/firefox/addon/email-protected/
+- [Guessing] Screen reader behaviour is untested; the script is one extra same origin request, deferred, so not render blocking, and a `script-src 'self'` policy would allow it.
+- [Certain] In a test against 979 spammers, a plain `mailto:` link stopped none, while HTML entity encoding stopped about 99% and JavaScript methods 99 to 100%; Cloudflare's own method was not in the test. https://spencermortensen.com/articles/email-obfuscation
+- [Certain] It can be turned off for the whole zone (Security settings, Email Address Obfuscation, Off), for one path with a Configuration Rule, or for one address by wrapping it in `<!--email_off-->` and `<!--/email_off-->`. Same Cloudflare page as above.
+- [Guessing] Pick for Hugh on #98: turn it off, so the page the checks pass is the page employers get; entity encoding the address in `index.html` would keep most of the spam protection, but that is a change to a guarded file, so it would go to a NEEDS HUGH pull request.
+- Applied: nothing in PLAYBOOK. The finding goes to Hugh on #98.
+
+## 2026-12-11 (night shift, issue #102): How do hiring managers read a story page, which photos earn attention, and what limits apply to police imagery?
+
+Folded from the night shift's read only research (issue #102, 6 sources). Complements the entry below; these are picks for Hugh, not decisions.
+
+- [Certain for resumes; Guessing that it carries over to a story page] In Ladders' 2018 eye tracking study the first look averaged 7.4 seconds, recruiters spent more time on job titles than any other element, and the strongest resumes had clearly marked section and title headers. https://csuglobal.edu/sites/default/files/blog-files/theladders-eyetracking-studyc2.pdf (stored copy)
+- [Certain] Real photos of the person are read as content while stock and decorative images are skipped, and on personal sites users want to see the person behind the site. https://www.nngroup.com/articles/photos-as-web-content/
+- [Likely] One older Stanford web credibility study found a formal author photo raised believability against no photo and a casual one lowered it; read through a secondary summary. https://meiert.com/en/blog/photos-make-websites-more-credible
+- [Certain] The Victoria Police crest is a registered trademark and any use needs authorisation. https://www.police.vic.gov.au/disclaimer
+- [Likely] Former members commit an offence if they use or disclose police information without reasonable excuse (Victoria Police Act 2013 ss 227 and 228); secondary legal commentary, and IBAC's 2019 report covers the same framework. https://australianemergencylaw.com/2020/05/05/prosecution-for-photos-at-police-work/ and https://www.ibac.vic.gov.au/publications-and-resources/HTML/unauthorised-access-and-disclosure-of-information-held-by-victoria-police
+- [Likely] Picks: each step leads with a bold title and years, then Hugh's one sentence, then one real captioned photo of him linking to the build behind it, with one clear portrait at the top; keep the page short enough that the last step is reached on a phone without long scrolling. [Guessing] One plain contact line at the very end, with nothing at the top.
+- [Certain for the crest, Likely for the Act] The police step shows no crest, badge close up or patch in frame, no station, case, vehicle registration or colleague faces, and describes the work in general terms only, never a case detail. Legal point: check before acting.
+- Applied: PLAYBOOK's Photos line gains the crest and general terms rule (clear for the crest, and it protects Hugh before any photo is built). The picks go to Hugh with the open questions on issue #91.
+
 ## 2026-12-11: How should the steps and photos sit on the story page, and is a contact link at the very end enough?
 
 Asked for decision 0019's open questions (how the steps and photos are presented; whether one contact link sits at the very end). Research by a Sonnet subagent, 4 sources read. Evidence is thin: nothing was opened on timelines, scroll animation or recruiter eye tracking, so the design points are tagged [Guessing]. These are picks for Hugh to decide, not decisions.
