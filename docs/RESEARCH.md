@@ -2,6 +2,32 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-11: How should the steps and photos sit on the story page, and is a contact link at the very end enough?
+
+Asked for decision 0019's open questions (how the steps and photos are presented; whether one contact link sits at the very end). Research by a Sonnet subagent, 4 sources read. Evidence is thin: nothing was opened on timelines, scroll animation or recruiter eye tracking, so the design points are tagged [Guessing]. These are picks for Hugh to decide, not decisions.
+
+- [Certain] In a 2018 eye tracking study, 57% of viewing time fell above the fold and 74% in the first two screenfuls; attention drops sharply after the first screen. The article advises avoiding false floors and putting what matters most near the top. https://www.nngroup.com/articles/scrolling-and-attention/
+- [Certain] The "illusion of completeness": readers stop scrolling when the screen looks finished, so a page must show that more lies below. https://www.nngroup.com/videos/illusion-completeness/ (text summary read, not the video)
+- [Certain] When an image is the only content of a link, its alt text says where the link goes, not what the picture shows; if visible link text already names the destination, the image's alt can be empty. https://www.w3.org/WAI/tutorials/images/functional/
+- [Certain] WCAG 2.2 Target Size (Minimum) asks for pointer targets of at least 24 by 24 CSS pixels; a photo that is a link clears it easily. https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- [Guessing] So each step should be whole in one phone screen: photo above its one sentence, every photo at one aspect ratio, a short year or label per step, plain stacked sections and no timeline graphic. Let the top of step two show at the bottom of the first 390 by 844 screen, as the cue to scroll. No scroll animation; if any is used it must respect `prefers-reduced-motion`.
+- [Guessing] A short visible caption under each photo that is the link text (for example "See the build") gives the link a clear name and a visible cue, and lets the photo's alt describe the photo or stay empty.
+- [Guessing] A contact link only at the very end will be missed by readers who stop early. One quiet text link in a small footer or header line on every page, build pages included, plus the link at the end of the story, covers them without a call to action at the top (which Hugh ruled out).
+- Not read: the page fold article on nngroup.com (rate limited) and marketing posts on call to action placement (snippets only).
+- Applied: nothing in PLAYBOOK. The two picks go to Hugh with the open questions on issue #91.
+
+## 2026-12-11: What does Claude Code document about Stop hooks and deny rules?
+
+Asked for issue #88 item 4 before writing the Stop hook (PR #97). Read by a Sonnet subagent through a fetch tool that summarises pages, so every line is [Likely] rather than [Certain]; the hook's own tests cover what the script does, not what Claude Code does with its output.
+
+- [Likely] A Stop hook takes no matcher (one is silently ignored). `timeout` is in seconds and a command hook's default is 600. https://code.claude.com/docs/en/hooks
+- [Likely] The Stop input JSON carries `stop_hook_active`, true when Claude Code is already continuing because of a stop hook; check it to avoid blocking on something that will never resolve. Claude Code also overrides a Stop hook that blocks eight times in a row with no tool use in between. https://code.claude.com/docs/en/hooks and https://code.claude.com/docs/en/hooks-guide
+- [Likely] To block a stop, print `{"decision":"block","reason":"..."}` on stdout and exit 0; the reason is what Claude reads. Exit 2 also blocks, but whether its stderr reaches Claude for Stop was not confirmed. Any other non zero exit is a non blocking error. https://code.claude.com/docs/en/hooks
+- [Likely] `CLAUDE_PROJECT_DIR` is exported to command hooks. Stop and SubagentStop are separate events. https://code.claude.com/docs/en/hooks
+- [Likely] `Read` and `Edit` rules use gitignore style patterns; `Read(./secrets/**)` is the docs' own example; `Edit` rules cover the Write tool; a `Read` deny also blocks Edit and Write on the same path; none of them stops a shell command. https://code.claude.com/docs/en/permissions
+- [Likely] A cloud session with one repository attached reads that repo's `.claude/settings.json`, hooks included; a session with several repositories, or a thread in a claude.ai project, does not load a repo's hooks or permission rules. https://code.claude.com/docs/en/settings
+- Applied: the hook prints the block JSON and exits 0, checks `stop_hook_active` first and sets a 300 second timeout. No PLAYBOOK change from this entry.
+
 ## 2026-12-10: How should personal photos go on a fast static story page without leaking anything private?
 
 Asked for decision 0019 (home page becomes a story with one photo per part), before any photo is built in. Research by a Sonnet subagent, 4 sources read.
