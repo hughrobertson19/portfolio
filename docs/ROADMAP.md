@@ -10,7 +10,7 @@ Done when:
 
 1. Pull request 4 is reviewed by Hugh and merged or replaced.
 2. The page lists the current target roles and the recent projects.
-3. The line saying the agent fleet is paused is corrected.
+3. The line saying the agent fleet is paused is corrected. Done 11 Dec: PR #94 merged.
 4. The site check runs on every pull request.
 5. This repository holds only public material.
 
@@ -34,7 +34,7 @@ Status on 29 Nov 2026 (Planner):
 Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINTAIN, SECURITY. Status: idea, planned, approved, built.
 
 1. **Full copy refresh (roles and three project write ups).** PRODUCT. The page employers open is a month out of date; milestone items 1 and 2. Status: built, PR #4, waiting for Hugh (issue #1).
-2. **Correct the agent fleet status line.** PRODUCT. A stale claim on the page undercuts every true one; milestone item 3. Status: built, PR #26, waiting for Hugh (issue #15).
+2. **Correct the agent fleet status line.** PRODUCT. A stale claim on the page undercuts every true one; milestone item 3. Status: built and merged 11 Dec as PR #94 (the rebuild of PR #26, which was closed on 7 Dec); issue #15 done.
 3. **Keep repo files off aihugh.org: redirect `/CLAUDE.md`, `/.gitignore`, `/.github/*` and `/.claude/*`, with a check that every repo file is covered.** SECURITY (SECURITY.md item 10); milestone item 5. Touches `_redirects`, so R1. Status: built, PR #89 (the rebuild of PR #30, which is closed), not merged (issue #20); `approved-tonight` removed 10 Dec. The lasting alternative, a `site/` folder as the Cloudflare build output directory, is a Cloudflare setting and Hugh's call (RESEARCH.md 27 Nov). The PR updates the quoted count to 10 of 10.
 4. **Commit a lockfile for tools/check-site, install with npm ci.** SECURITY (SECURITY.md item 9). Status: built and merged, PR #33, 29 Nov (issue #16, open for Hugh to close; approved-tonight removed 7 Dec).
 5. **Branch protection on `main` requiring `guard` and `check-site`.** SECURITY (SECURITY.md item 1). Without it the two workflows report but cannot stop a merge. A repo setting only Hugh changes. Status: idea, waiting on Hugh.
@@ -67,12 +67,13 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 24. **Per-application pages pitch at entry level ([0020](decisions/0020-entry-level-pitch.md)).** PRODUCT. A forward deployed engineer page may come next once the level asked is checked; no page is approved to build ([#92](https://github.com/hughrobertson19/portfolio/issues/92)).
 25. **Fleet foolproofing ([#88](https://github.com/hughrobertson19/portfolio/issues/88)).** MAINTAIN. Docs part built by the Planner 10 Dec (LESSONS, TESTING, OPERATIONS, SECURITY data map, CLAUDE.md). Open: `.claude/settings.json` deny rules, a Stop hook, CI and a ruleset in one NEEDS HUGH pull request (guarded: `.claude/` and `.github/`, so not tonight's slot).
 
-## Planner notes (10 Dec 2026)
+## Planner notes (11 Dec 2026)
 
-- Milestone "Current roles and recent projects live" is confirmed (#9); its 4 Dec target has passed and Hugh decides whether the date moves. Item 5 waits on PR #89; the pilot first home page (PR #86) is on hold under decision 0019.
-- Hugh's 10 Dec rulings folded in from #91 and #92: decisions 0019 (home page is the story, one page per build) and 0020 (entry level pitch), docs/OPERATIONS.md, and the `docs/VISION.md` shape and open question. The next milestone above is a draft, so nothing for it is approved.
-- Approved tonight (1): #15, the one guarded item (R1): correct the stale "agent fleet is paused" line (milestone Done when line 3). Still true on main at ef8b63b, `index.html` line 296. Removed `approved-tonight` from #20 (built as open PR #89). No hard label.
-- Pile-up: two go-live pull requests wait (#86 on hold, #89), so the rule does not bind. #16 (lockfile) and #39 (Dependabot) are built and merged; their `planned` labels are stale and Hugh can close them.
-- Formic outbound sequence ([#85](https://github.com/hughrobertson19/portfolio/issues/85)) stays on hold; per-application pages ([#58](https://github.com/hughrobertson19/portfolio/issues/58)) are not approved (public wording, Hugh's hand tests are the bottleneck).
-- Usage: no readable Usage check (latest line 3 Dec says not readable), so the low usage rule is not applied.
+- Milestone "Current roles and recent projects live" is confirmed (#9). Its 4 Dec target has passed. Line 3 is now met (PR #94 merged 11 Dec). Line 5 waits on PR #89 and line 1 is overtaken by decision 0019 (the home page becomes the story), so Hugh decides whether the date moves or the draft milestone below replaces it. The question stays on the morning call: the four-question cap is full across the repos, so no new needs-hugh issue is opened.
+- Approved tonight: none (0 of the cap of 2). Every planned issue inside the confirmed milestone is built or waiting on Hugh, and #38 (weekly link check, AUTOMATE, a `.github/` file) is outside it, so it stays a ready contract, not tonight's build. Hard labels: none. Guarded builds tonight: none.
+- Queue hygiene: no `approved-tonight` label is open on any issue.
+- Pile-up: go-live pull requests waiting on Hugh are #86 (on hold under 0019) and #89, plus the guarded #97 (Stop hook and deny rules, issue #88): under the four-or-more line, but nothing visible is added while his hand tests are the bottleneck.
+- Open pull requests the fleet left: #96 (Playwright 1.66.0, normal merge rules, needs a browser revision the fleet shell cannot download [VERIFY]) and #99 (the afternoon wave report, docs only).
+- Contracts ready, not approved: #38 (weekly link check), #58 (per-application pages, public wording), #25 and #23 (proposals). Proposals left for Hugh: #98, #85, #55, #54, #53, #22.
+- Usage: no readable Usage check, so the low usage rule is not applied.
 - Access: Composio GitHub tools for every write; `git clone` of this public repo works read only.
