@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { HtmlValidate } from "html-validate";
 import { chromium } from "playwright";
 import { checkRepoFiles } from "./repo-files.mjs";
+import { checkFirstScreen, VIEWPORT as FIRST_SCREEN_VIEWPORT } from "./first-screen.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,10 @@ const SETTLE_MS = 600; // longer than the page's 0.15 s colour transitions
 
 const results = [];
 const record = (ok, name, detail) => results.push({ ok, name, detail });
+// Issue #100: the first screen check is not counted until the home story page (decision 0019) passes it.
+// Flip this to true in the same pull request that moves the quoted count in CLAUDE.md and decision 0009.
+const FIRST_SCREEN_COUNTED = false;
+const pending = [];
 
 // 1. HTML
 async function checkHtml() {
@@ -138,6 +143,22 @@ async function checkInteraction(browser, url) {
   }
 }
 
+// 7. First screen at 390 x 844: name, role line and one photo with alt text, no call to action above them (first-screen.mjs)
+async function checkFirst(browser, url) {
+  const page = await browser.newPage({ viewport: FIRST_SCREEN_VIEWPORT });
+  try {
+    await page.goto(url, { waitUntil: "load" });
+    const r = await checkFirstScreen(page);
+    if (FIRST_SCREEN_COUNTED) record(r.ok, "first screen", r.detail);
+    else pending.push(`first screen: pending (not counted) ${r.ok ? "passes now: " : "fails: "}${r.detail}`);
+  } catch (e) {
+    if (FIRST_SCREEN_COUNTED) throw e;
+    pending.push(`first screen: pending (not counted) could not run: ${e.message}`);
+  } finally {
+    await page.close();
+  }
+}
+
 // 5. Links: in-page anchors and aria-controls resolve; external links listed, fetched only with --online
 async function checkLinks(browser, url) {
   const { page } = await openPage(browser, url, 1280, "light");
@@ -177,6 +198,7 @@ try {
   await checkPages(browser, url);
   await checkInteraction(browser, url);
   await checkLinks(browser, url);
+  await checkFirst(browser, url);
 } catch (e) {
   record(false, "checker", `could not finish: ${e.message}`);
 } finally {
@@ -185,6 +207,7 @@ try {
 }
 
 for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name.padEnd(22)} ${r.detail}`);
+for (const p of pending) console.log(`PEND  ${p}`);
 const failed = results.filter((r) => !r.ok).length;
 console.log(failed ? `\n${failed} check(s) failed.` : `\nAll ${results.length} checks passed.`);
 process.exit(failed ? 1 : 0);
