@@ -32,4 +32,4 @@ jobs:
         working-directory: tools/check-site
         run: npm test
       - name: Guard hook tests
-        run: node --test .claude/hooks/block-risky.test.mjs
+        run: node --test .claude/hooks/block-risky.test.mjs .claude/hooks/stop-tests.test.mjs

@@ -14,6 +14,7 @@ npm test               # doc count test, doc privacy scan, case study and per-ap
 node doc-privacy.mjs   # one file, line and rule per finding in the notes
 node --test for-page.test.mjs   # one test file (any test file works the same way)
 node --test ../../.claude/hooks/block-risky.test.mjs   # the guard hook tests, from the repo root path
+node --test ../../.claude/hooks/stop-tests.test.mjs    # the Stop hook tests (issue #88)
 ```
 
 `SITE_DIR=<folder>` points the site check at another copy of the page. There is no typecheck or lint step in this repo: the HTML check (html-validate) is the lint, and the page has no build step.
@@ -21,6 +22,7 @@ node --test ../../.claude/hooks/block-risky.test.mjs   # the guard hook tests, f
 ## What gates a merge
 
 - `check-site` and `guard` on every pull request (`.github/workflows/`). They stop a merge only once branch protection on `main` requires them (SECURITY item 1, Hugh's setting).
+- In a Claude Code session that loads this repo's `.claude/settings.json`, a Stop hook runs `npm test` before a turn that changed files can end (issue [#88](https://github.com/hughrobertson19/portfolio/issues/88)). It blocks once with the failing output, then lets the next stop through, so the pull request's `check` job stays the gate of record.
 - A separate reviewer's PASS against the issue's own criteria ([0013](decisions/0013-plan-gate-run-by-claude.md)).
 - Anything guarded or any wording employers read is never merged by a fleet ([0001](decisions/0001-guarded-builds.md), [0002](decisions/0002-go-live-and-visual-review.md), [0004](decisions/0004-copy-needs-hugh.md)).
 
