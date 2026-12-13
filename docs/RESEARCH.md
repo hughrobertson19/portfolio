@@ -2,6 +2,20 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-12 (night): What does the first screen portrait need so the phone first screen stays fast?
+
+Asked because issue #100's first screen check now expects one photo in the 390 x 844 screen, and the story page (decision 0019) will add it. Research by a Sonnet subagent, 5 sources read.
+
+- [Certain] The one expected Largest Contentful Paint image gets `fetchpriority="high"` and is never lazy loaded; keep high priority to one or two images. https://web.dev/articles/optimize-lcp
+- [Certain] An image that is an `<img>` in the initial HTML is found early by the preload scanner, so it needs no `<link rel="preload">`; preload is for images referenced only from CSS or JavaScript. Same source.
+- [Certain] Always set `width` and `height`; the browser takes the aspect ratio from them even when CSS sizes the image, and every `srcset` candidate should share one aspect ratio. https://web.dev/articles/optimize-cls
+- [Certain] `srcset` with `w` descriptors plus `sizes` is the standard responsive pattern; the `<img>` inside `<picture>` still needs `src` and `alt`. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- [Certain] Cloudflare image transformations are a per zone Images setting or a Worker, not something Pages does by itself. https://developers.cloudflare.com/images/transform-images/ [Likely] So photos are pre sized and committed, as PLAYBOOK already says.
+- [Certain] Alt text gives the meaning or purpose in a short phrase, not a literal description. https://www.w3.org/WAI/tutorials/images/informative/
+- [Guessing] Byte budget: about 30 KB for the default 400w file and 60 KB for the largest; rules of thumb, no primary source. A candidate size line for the site check once the photo exists.
+- [Certain, this repo] Seen tonight: aihugh.org answers a plain Python request with 403 and a browser user agent with 200, so any uptime watch (proposal #101) must send a browser user agent or it will report false outages.
+- Applied: PLAYBOOK's Photos line gains "no preload link for the first photo" (clear, primary source). The byte budget stays here until Hugh sees a real photo.
+
 ## 2026-12-11 (night): Should Cloudflare's email obfuscation stay on for aihugh.org?
 
 Asked for issue #98 (the live page carries a script the checks never see). Research by a Sonnet subagent, 4 sources read; screen reader and CSP effects were not found in any source, so those lines are [Guessing].
