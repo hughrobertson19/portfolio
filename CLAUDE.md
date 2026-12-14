@@ -32,7 +32,7 @@ Paste the raw output into every pull request. `SITE_DIR=<folder>` checks another
 
 ## Ship rule
 
-- R1, guarded builds: [0001](docs/decisions/0001-guarded-builds.md). At most one guarded item a night, to an unmerged NEEDS HUGH pull request.
+- R1, guarded builds: [0001](docs/decisions/0001-guarded-builds.md). At most one guarded item a night, to an unmerged NEEDS HUGH pull request. No cap on open pull requests: [0021](docs/decisions/0021-no-cap-on-open-pull-requests.md).
 - R2, go live and visual review: [0002](docs/decisions/0002-go-live-and-visual-review.md). Nothing a visitor sees goes live without Hugh; show the preview link and screenshots at 390 and 1280.
 - R3, usage low: [0003](docs/decisions/0003-credits-low.md). Plan gate, run by Claude: [0013](docs/decisions/0013-plan-gate-run-by-claude.md). Reuse open source first: [0014](docs/decisions/0014-reuse-open-source-first.md).
 - Copy: [0004](docs/decisions/0004-copy-needs-hugh.md). Claims: [0005](docs/decisions/0005-claims-trace-to-sources.md), [0006](docs/decisions/0006-shayke-wording.md), [0008](docs/decisions/0008-former-employers.md).
