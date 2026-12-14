@@ -2,6 +2,20 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-13 (night): How should a build page show its flow diagram and its demo?
+
+Asked because decision 0019 gives every build its own page with the problem, then how it works as a flow diagram, then a simplified demo (ROADMAP item 23). Research by a Sonnet subagent, 5 sources read.
+
+- [Certain] A flow diagram is a complex image: it needs a short alternative that names it plus a long description that carries every step. https://www.w3.org/WAI/tutorials/images/complex/
+- [Certain] W3C lists figure with figcaption, an adjacent text link and `aria-describedby` as ways to give that long description; `aria-describedby` flattens structure into one paragraph, so it suits plain text only. Same source.
+- [Likely] For a build page, the steps as an ordered list beside the diagram, inside one `<figure>` with a `<figcaption>`, gives everyone the same text and needs no extra ARIA. Same source.
+- [Guessing] Inline SVG suits this no JavaScript page better than an image file: no extra request, crisp at any size, can follow the light and dark colours.
+- [Certain] A demo that starts by itself and moves for more than 5 seconds next to other content fails WCAG 2.2.2 (Level A) unless it can be paused, stopped or hidden; starting on scroll or hover still counts as automatic. https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- [Certain] A silent demo video needs a text alternative (a transcript of what happens on screen) or an audio description under WCAG 1.2.1. https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html
+- [Certain] Video is far smaller than GIF for the same clip (web.dev example: GIF 3.7 MB, MP4 551 KB, WebM 341 KB); offer WebM then MP4. https://web.dev/articles/replace-gifs-with-videos
+- [Likely] A user started video (`controls muted playsinline preload="none"` with a poster image) avoids 2.2.2 and keeps the clip off the first load; captioned screenshots are the low risk fallback. Same source and https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+- Applied: PLAYBOOK gains a "Build pages" line (diagram as figure plus an ordered list of the same steps; demo user started with a poster and a transcript, never autoplay). The inline SVG preference stays here as [Guessing].
+
 ## 2026-12-12 (night): What does the first screen portrait need so the phone first screen stays fast?
 
 Asked because issue #100's first screen check now expects one photo in the 390 x 844 screen, and the story page (decision 0019) will add it. Research by a Sonnet subagent, 5 sources read.
