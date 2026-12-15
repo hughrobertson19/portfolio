@@ -2,6 +2,18 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-14 (night): Where does a portfolio link in a high volume application get opened, and how would we know?
+
+Asked because from 14 Dec Hugh sends bulk applications that reuse the pages that already exist (Career-Business STATE changelog, 14 Dec), and VISION asks what hiring managers look at first. Research by a Sonnet subagent, 5 sources, about 15 minutes.
+
+- [Certain] Ashby lets an employer connect an application form question (for example a portfolio URL) to a candidate field and show it on the candidate summary the hiring team reads, so a link typed into a dedicated website or portfolio field is stored and shown, not just parsed. https://www.ashbyhq.com/product-updates/form-field-connectors
+- [Guessing] Greenhouse and Ashby keep real hyperlinks or plain visible URLs from a PDF resume, Workday less reliably, and icons or QR codes are lost. Secondary guides only, no vendor doc read: https://atsverification.com/ats/greenhouse/ and https://hireflow.net/blog/qr-codes-hyperlinks-on-resume-ats-us
+- [Certain] The Ladders 2018 eye tracking study found an average of 7.4 seconds on the first screen of a resume. https://www.bu.edu/com/files/2018/10/TheLadders-EyeTracking-StudyC2.pdf
+- [Guessing] No credible data was found on how often recruiters open a portfolio link or how long they stay on it.
+- [Certain] Cloudflare Web Analytics does not support UTM parameters and does not record query strings, so a `?ref=company` link tells us nothing there. https://developers.cloudflare.com/web-analytics/faq/
+- [Likely] A link opened from an applicant tracking system or an email client usually arrives with no referrer, so the referrer will not say which application sent the visit either.
+- Applied: PLAYBOOK copy rules gain a "Links in applications" line (plain visible URL in both the resume header and any website field; a separate path, not a query string, is the only way this site can tell which application was opened). Whether to turn on Cloudflare Web Analytics is a dashboard setting for Hugh to decide, so it is not proposed here as a build. The 7.4 second figure is for a resume, not a web page; treat it as a guide for the first screen, not a measured number for this site.
+
 ## 2026-12-13 (night): How should a build page show its flow diagram and its demo?
 
 Asked because decision 0019 gives every build its own page with the problem, then how it works as a flow diagram, then a simplified demo (ROADMAP item 23). Research by a Sonnet subagent, 5 sources read.
