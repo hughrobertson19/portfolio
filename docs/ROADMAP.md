@@ -46,7 +46,7 @@ Ordered by the priorities (landing a job first). Lanes: PRODUCT, AUTOMATE, MAINT
 11. **One page or a page per project.** PRODUCT. Research is thin and mixed (RESEARCH.md, 25 Nov); Hugh decides. Status: idea.
 12. **Playwright 1.63.0 to 1.65.1 in `tools/check-site`.** MAINTAIN. Minor update, only `package.json` and the lockfile; GitHub's runner is the proof because the fleet shell cannot download a newer browser. Status: built and merged 30 Nov (PR #41, normal merge rules; issue #37).
 13. **Dependabot version updates for `tools/check-site` (npm, weekly, no majors).** SECURITY (SECURITY.md item 8). The repo API shows `dependabot_security_updates` disabled on 29 Nov; alerts [VERIFY in settings]. Adds `.github/dependabot.yml`, so R1. Status: built 30 Nov as PR #42 "NEEDS HUGH: Dependabot version updates for the site check", now merged (issue #39, approved-tonight removed 30 Nov).
-15. **Test: the site check count quoted in docs always matches `tools/check-site`.** MAINTAIN. Stops "All 9 checks passed" drifting once PR #30 makes it 10. Tests and docs only. Status: approved tonight, 1 Dec (issue #46); normal merge rules.
+15. **Test: the site check count quoted in docs always matches `tools/check-site`.** MAINTAIN. Stops "All 9 checks passed" drifting once PR #30 makes it 10. Tests and docs only. Status: built and merged 1 Dec (PR #47, issue #46); normal merge rules.
 14. **Delete branches `fleet/2026-11-25-guard-dryrun` and, once PR #26 is decided, `fleet/2026-11-27-pr15-screens`.** MAINTAIN. The fleet only deletes branches it merged, so these are Hugh's. Status: idea.
 
 Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-validate 11.23 (PR #27), site check on every PR (PR #10), lockfile and `npm ci` (PR #33).
@@ -56,7 +56,7 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 18. **Per-application pages: an unlisted `for/<company>/` page that leads with the build that fits that company.** PRODUCT. Hugh's 4 Dec ruling ([decision 0016](decisions/0016-per-application-pages.md)); contract on [#58](https://github.com/hughrobertson19/portfolio/issues/58); not approved tonight (visible, and the pile-up rule holds; that rule is superseded by [0021](decisions/0021-no-cap-on-open-pull-requests.md), 12 Dec).
 
 19. **Unlisted page for one application (the first per-application page).** PRODUCT. Hugh's 7 Dec request, built under decision 0016. Public wording about Hugh, so an unmerged "NEEDS HUGH: go live" pull request (R1 and R2). Status: built and merged, PR #76 ([#75](https://github.com/hughrobertson19/portfolio/issues/75)).
-20. **Run CI on the Mac runner.** MAINTAIN. Same change as in the other repos; touches `.github/`, so R1. Status: approved tonight ([#74](https://github.com/hughrobertson19/portfolio/issues/74)).
+20. **Run CI on the Mac runner.** MAINTAIN. Same change as in the other repos; touches `.github/`, so R1. Status: superseded by [0018](decisions/0018-public-repo-ci-stays-on-github.md): CI for this public repo stays on GitHub; #74 is not open.
 21. **Corrections file, golden set and shadow run.** MAINTAIN. Hugh's 7 Dec ruling, [decision 0017](decisions/0017-corrections-golden-set-shadow-run.md); the docs-update issue is [#78](https://github.com/hughrobertson19/portfolio/issues/78).
 
 
@@ -67,7 +67,7 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 24. **Per-application pages pitch at entry level ([0020](decisions/0020-entry-level-pitch.md)).** PRODUCT. A forward deployed engineer page may come next once the level asked is checked; no page is approved to build ([#92](https://github.com/hughrobertson19/portfolio/issues/92)).
 25. **Fleet foolproofing ([#88](https://github.com/hughrobertson19/portfolio/issues/88)).** MAINTAIN. Docs part built by the Planner 10 Dec (LESSONS, TESTING, OPERATIONS, SECURITY data map, CLAUDE.md). Open: `.claude/settings.json` deny rules, a Stop hook, CI and a ruleset in one NEEDS HUGH pull request (guarded: `.claude/` and `.github/`, so not tonight's slot).
 
-26. **First screen test in the site check (name, role line, one photo with alt text, no call to action above them, at 390 x 844).** MAINTAIN. Hugh approved 12 Dec ([#100](https://github.com/hughrobertson19/portfolio/issues/100)). Status: approved tonight; tests only, normal merge rules.
+26. **First screen test in the site check (name, role line, one photo with alt text, no call to action above them, at 390 x 844).** MAINTAIN. Hugh approved 12 Dec ([#100](https://github.com/hughrobertson19/portfolio/issues/100)). Status: built and merged 12 Dec (PR #105; the first screen check prints pending until the story page has a photo); normal merge rules.
 
 ## Planner notes (12 Dec 2026)
 
@@ -78,3 +78,14 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 - Contracts ready, not approved: #38 (weekly link check, a `.github/` file, outside the milestone), #58 (per-application pages, public wording). Proposals left for Hugh: #98, #85, #55, #54, #53, #22, #103.
 - Usage: Hugh said on 11 Dec his weekly usage had just reset (Career-Business STATE); no meter was read, so the low usage rule is not applied [VERIFY].
 - Access: Composio GitHub tools for every write; `git clone` of this public repo works read only.
+
+## Planner notes (14 Dec 2026)
+
+- Queue hygiene: `approved-tonight` removed from #16 (lockfile). It was built and merged as PR #33 on 29 Nov, `tools/check-site/package-lock.json` is on `main`, and SECURITY item 9 is ticked. #16 and #39 (built as PR #42) stay open only for Hugh to close.
+- Approved tonight: none (0 of the cap of 2; no guarded item; no hard label). Every other planned issue is outside the confirmed milestone or touches a guarded path: #38 (weekly link check, adds a `.github/` workflow, AUTOMATE) and #58 (per-application pages, public wording). Their contracts are complete and ready if Hugh wants either approved. Maintenance the fleet does without an issue (html-validate 11.29.0, held a day by the dependency age rule) continues.
+- The confirmed milestone ("Current roles and recent projects live", issue #9): lines 3, 4 and 5 are met; lines 1 and 2 are overtaken by [0019](decisions/0019-home-is-the-story-builds-get-pages.md). Proposed question for Hugh, not raised tonight because the four-question cap is full across the repos: confirm the draft next milestone above (home story page and the first build page) as the current one. Until he says yes, nothing visible is approved.
+- Applications (Career-Business STATE changelog, 14 Dec 2026): bulk applications reuse the pages that already exist, and only the strongest application each week gets a new build. No new per-application page is approved by this plan. Decision [0016](decisions/0016-per-application-pages.md) stands.
+- Contracts ready, not approved: #38, #58. Proposals left for Hugh: #98, #101, #85, #55, #54, #53, #25, #23, #22, #103.
+- Go-live pull requests waiting on Hugh: #86 (home page leads with the bar pilot, on hold under 0019, working preview link per STATE) and #97 (Stop hook and deny rules, guarded, working preview link per STATE). Neither needs more work from the fleet.
+- Usage: no weekly limit reading exists and nobody has said "usage low", so the low usage rule is not applied [VERIFY].
+- Access: Composio GitHub tools for every write. `git clone` of this public repo works read only; `gh api` returned 403; `add_repo` is not offered to a scheduled run.
