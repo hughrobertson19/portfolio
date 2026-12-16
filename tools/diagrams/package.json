@@ -1,0 +1,15 @@
+{
+  "name": "diagrams",
+  "private": true,
+  "description": "Draws build page flow diagrams from Mermaid text to small static SVG files at build time. Nothing from Mermaid ships to aihugh.org.",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "render": "node render.mjs",
+    "test": "node --test svg-safety.test.mjs render.test.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "puppeteer": "25.19.0"
+  }
+}
