@@ -9,6 +9,7 @@ Hugh Robertson's portfolio page: what he has built, how he tests AI systems, and
 - Cloudflare Pages deploys `main` to aihugh.org on every push. Other branches get a preview link from the "Cloudflare Pages" check on the commit.
 - `_redirects` keeps repo files (`docs/`, `tools/`, this README, `CLAUDE.md`, `.gitignore`, `.github/`, `.claude/`) off the live site.
 - `tools/check-site/` is the one command site check (below).
+- `tools/diagrams/` draws build page flow diagrams from Mermaid text into small static SVG files on a developer machine, and deletes any file that fails its safety check (issue #113). Nothing from Mermaid ships to the site. See its README.
 
 ## Checks
 

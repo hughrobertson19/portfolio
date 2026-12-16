@@ -2,6 +2,8 @@
 
 The plan for aihugh.org. The Planner and Hugh own this file; the fleet builds only from approved-tonight issues or planned issues inside the current milestone below. Next milestones need Hugh's yes before any work starts. Ship rules: [R1 guarded builds](decisions/0001-guarded-builds.md), [R2 go live and visual review](decisions/0002-go-live-and-visual-review.md), [R3 usage low](decisions/0003-credits-low.md). How a build runs: [plan gate](decisions/0013-plan-gate-run-by-claude.md) and [reuse first](decisions/0014-reuse-open-source-first.md).
 
+**Researched plan:** [RESEARCH.md, 15 Dec 2026](RESEARCH.md) has Claude's recommended path for this repo and the open questions for its next project call ([0022](decisions/0022-priority-and-researched-plan.md)).
+
 ## Current milestone (confirmed by Hugh, 24 Nov 2026, issue #9)
 
 **Current roles and recent projects live.** Target: Fri 4 Dec 2026.
@@ -68,6 +70,8 @@ Built and merged: required docs (PR #18), html-validate 11 (PR #17), html-valida
 25. **Fleet foolproofing ([#88](https://github.com/hughrobertson19/portfolio/issues/88)).** MAINTAIN. Docs part built by the Planner 10 Dec (LESSONS, TESTING, OPERATIONS, SECURITY data map, CLAUDE.md). Open: `.claude/settings.json` deny rules, a Stop hook, CI and a ruleset in one NEEDS HUGH pull request (guarded: `.claude/` and `.github/`, so not tonight's slot).
 
 26. **First screen test in the site check (name, role line, one photo with alt text, no call to action above them, at 390 x 844).** MAINTAIN. Hugh approved 12 Dec ([#100](https://github.com/hughrobertson19/portfolio/issues/100)). Status: built and merged 12 Dec (PR #105; the first screen check prints pending until the story page has a photo); normal merge rules.
+
+27. **Diagram tool for build pages (Mermaid CLI to static SVG, with a safety check).** MAINTAIN. Hugh approved 15 Dec ([#113](https://github.com/hughrobertson19/portfolio/issues/113)); the security and bug check passed first. Status: built 15 Dec in `tools/diagrams/`; nothing ships to the site.
 
 ## Planner notes (12 Dec 2026)
 

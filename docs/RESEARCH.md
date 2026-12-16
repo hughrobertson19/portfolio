@@ -2,6 +2,39 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-15 (night): Researched plan for aihugh.org, with Claude's recommended path (decision 0022)
+
+Decision 0022 asks every repo for a current researched plan: research and Claude's opinion on the best way to do the work. This one draws on the dated entries below, each with its own sources; nothing new was fetched for it. ROADMAP links here.
+
+**Where it stands.** The confirmed milestone is finished or overtaken (ROADMAP, 14 Dec). Nothing visible is approved until Hugh confirms the next milestone (#109). Bulk applications reuse the pages that already exist (14 Dec), so the site does not block applying.
+
+**Recommended path, smallest first.**
+
+1. **Confirm the next milestone (#109): the home story page and the first build page.** Recruiters spend seconds on a first screen (14 Dec entry, Ladders 2018) [Certain], and hiring managers for forward deployed and applied AI roles look for shipped work framed by the customer outcome, with how it was tested (24 Nov and 28 Nov entries) [Likely]. A build page answers that better than the home page can, so build it first.
+2. **First build page: the bar pilot.** Problem, how it works (a diagram drawn with `tools/diagrams` plus the same steps as a list, 13 Dec entry), a user started demo with a transcript, then the result on record with its base, window and read date (8 Dec entry) [Certain on the format rules, Likely on the order]. Public wording, so it goes to a NEEDS HUGH pull request.
+3. **Then the home story page.** One step per screen, one photo per step, built to the 10 and 12 Dec photo rules, with no call to action above the name (0019; first screen test already in the site check) [Certain on the rules].
+4. **Then reuse.** Per application pages under `for/` lead with the build that fits the company; only the strongest application each week gets a new one (0016, 14 Dec) [Certain on the rule].
+5. **Keep it trustworthy.** Turn Cloudflare's email obfuscation off so the live page matches the tested page (#98, 11 Dec entry) [Certain on the mechanism], and branch protection on `main` so the checks can stop a merge (SECURITY item 1) [Certain].
+
+**Open questions for the next project call (one at a time, pick first).**
+
+1. Is the next milestone "home story page and the first build page"? Pick: yes (#109).
+2. Which five or six moments make the story, and which photo goes with each? (#91)
+3. Turn email obfuscation off? Pick: off (#98).
+4. Merge PR #97 (tests run before a session ends, plus secrets deny rules) after its hand test? Pick: yes.
+5. Turn on branch protection for `main`? Pick: yes, requiring `guard` and `check`.
+
+## 2026-12-15 (night): Is Mermaid CLI safe to add for build page diagrams? (issue #113)
+
+Acceptance criterion 1 of #113: a security and bug check before any code uses the package. About 15 minutes; one Sonnet research agent plus checks run here.
+
+- **Advisories.** A live OSV query returned none for mermaid-cli 12.2.0, mermaid 12.4.1, puppeteer and puppeteer-core 25.19.0, katex 0.18.10 or dompurify 3.5.1 [Certain]. The newest Mermaid advisories (published 4 to 6 Aug 2026: GHSA-3rrr-jr9j-h3q3, GHSA-6x64-9x62-f2gx, GHSA-c4c3-pg64-4m4v, GHSA-rhh3-jpg6-66xh) were fixed in 11.16.1 and are mostly browser side injection and denial of service [Certain]. https://osv.dev/list?ecosystem=npm&q=mermaid and https://github.com/mermaid-js/mermaid/security/advisories
+- **Supply chain.** mermaid-cli 12.2.0 and mermaid 12.4.1 carry SLSA provenance attestations (`npm view ... dist.attestations`) [Certain]. The only install script in the 194 package tree is puppeteer's, which downloads Chrome; `ignore-scripts=true` stops it, and no browser appeared after `npm ci` [Certain]. `npm audit signatures` could not reach the signing service from here [VERIFY on the Mac]. https://www.npmjs.com/package/@mermaid-js/mermaid-cli
+- **Open bugs.** On mermaid-cli, 5 open issues match "security" (none is a vulnerability), 2 match "crash" and 1 "hang" [Certain on the counts, read through the GitHub search API]. https://github.com/mermaid-js/mermaid-cli/issues?q=is%3Aissue+is%3Aopen+security
+- **Size.** With default settings a three box flowchart was 197 KB, 167 KB of it an embedded font; without font embedding and with plain SVG text labels it is about 12.6 KB [Certain, measured here].
+
+**What it means here.** Safe to use as a build time tool that writes static SVG, with install scripts off and every output checked before it is kept. Mermaid's own advisories are about running it in a browser, which this site never does [Likely]. **PLAYBOOK change:** the Build pages line now says to draw diagrams with `tools/diagrams` and never ship Mermaid's script; Every night step 3 gains the audit of this folder, because Dependabot does not watch it.
+
 ## 2026-12-14 (night): Where does a portfolio link in a high volume application get opened, and how would we know?
 
 Asked because from 14 Dec Hugh sends bulk applications that reuse the pages that already exist (Career-Business STATE changelog, 14 Dec), and VISION asks what hiring managers look at first. Research by a Sonnet subagent, 5 sources, about 15 minutes.
