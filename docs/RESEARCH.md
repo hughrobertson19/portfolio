@@ -2,6 +2,14 @@
 
 Dated findings with sources, newest first. Tags: [Certain] (read in a primary source), [Likely] (consistent across sources, not primary), [Guessing] (inference).
 
+## 2026-12-16 (night): Puppeteer 26 and the diagram tool
+
+Question: the nightly `npm outdated` in `tools/diagrams` shows Puppeteer 26.2.0 against the pinned 25.19.0. Can the fleet take it?
+
+- `@mermaid-js/mermaid-cli` 12.2.0, the latest release and the one pinned here, declares `peerDependencies: { "puppeteer": "^25.0.0" }` [Certain] ([npm registry](https://www.npmjs.com/package/@mermaid-js/mermaid-cli), read with `npm view` on 16 Dec). So Puppeteer 26 is outside the range Mermaid CLI says it supports, and the bump waits for a Mermaid CLI release that widens it.
+- Puppeteer 26.0.0 shipped 2 Dec 2026 and 26.2.0 on 15 Dec, Apache-2.0, Node 22.12 or later [Certain, npm registry]. A third party write up lists four breaking changes: `page.click()` no longer clicks through a covering element, Shift typing, `targets()` and `installExtension()` [Likely] ([write up](https://www.testmuai.com/blog/puppeteer-26-release/); the [official changelog](https://pptr.dev/CHANGELOG) was not read in full). None is an API `render.mjs` calls itself; Mermaid CLI's own use is the open question [Guessing].
+- Decision: issue #117 tracks it; nothing changes until the peer range moves. PLAYBOOK step 3 gains one line.
+
 ## 2026-12-15 (night): Researched plan for aihugh.org, with Claude's recommended path (decision 0022)
 
 Decision 0022 asks every repo for a current researched plan: research and Claude's opinion on the best way to do the work. This one draws on the dated entries below, each with its own sources; nothing new was fetched for it. ROADMAP links here.
